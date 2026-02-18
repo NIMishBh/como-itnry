@@ -733,6 +733,79 @@
     .fw-700 { font-weight: 700; }
     .fs-sm { font-size: 0.82rem; }
     .color-muted { color: var(--gray-400); }
+
+    /* ─── Hero collapsible (mobile only) ─── */
+    .hero-always {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+    }
+
+    .hero-title-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-sub-compact {
+      display: none;
+      font-size: 0.76rem;
+      opacity: 0.82;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .hero-toggle {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: white;
+      border-radius: var(--radius-pill);
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .hero-toggle:hover { background: rgba(255,255,255,0.28); }
+
+    .toggle-chevron {
+      display: inline-block;
+      transition: transform 0.28s cubic-bezier(0.4,0,0.2,1);
+      line-height: 1;
+      font-style: normal;
+    }
+    .hero-toggle[aria-expanded="false"] .toggle-chevron {
+      transform: rotate(180deg);
+    }
+
+    .hero-collapsible {
+      display: grid;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transition: grid-template-rows 0.32s cubic-bezier(0.4,0,0.2,1), opacity 0.25s ease;
+    }
+    .hero-collapsible.collapsed {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+    .hero-collapsible-inner { overflow: hidden; }
+
+    @media (max-width: 640px) {
+      .hero { padding: 12px 14px 0; }
+      .hero-toggle { display: inline-flex; }
+      .hero-sub-compact { display: flex; }
+    }
   </style>
 </head>
 <body>
@@ -740,25 +813,43 @@
   <!-- ═══════════════════ HERO ═══════════════════ -->
   <header class="hero">
     <div class="hero-inner">
-      <div class="hero-top">
-        <div class="hero-text">
+
+      <!-- Always-visible row -->
+      <div class="hero-always">
+        <div class="hero-title-row">
           <div class="hero-title">🇮🇹 Lake Como Adventure</div>
+          <div class="hero-sub-compact" id="hero-sub-compact">
+            <span>📅 Apr 16–19</span>
+            <span>🏡 Colonno</span>
+            <span>⛴️ No car</span>
+          </div>
+        </div>
+        <button class="hero-toggle" id="hero-toggle" onclick="toggleHero()"
+          aria-expanded="true" aria-controls="hero-collapsible">
+          <span id="toggle-label">Less</span>
+          <i class="toggle-chevron">▲</i>
+        </button>
+      </div>
+
+      <!-- Collapsible: meta pills + checklist -->
+      <div class="hero-collapsible" id="hero-collapsible">
+        <div class="hero-collapsible-inner">
           <div class="hero-sub">
             <span>📅 Apr 16–19, 2026</span>
             <span>🏡 Colonno Airbnb</span>
-            <span>⛴️ Ferries & buses only</span>
+            <span>⛴️ Ferries &amp; buses only</span>
             <span>🌤️ 15–20°C</span>
+          </div>
+          <div class="checklist-row" style="margin-top:10px;">
+            <div class="checklist-item done">✅ Villa del Balbianello booked (Fri 14:00)</div>
+            <div class="checklist-item done">✅ Farewell dinner reserved in Lenno</div>
+            <div class="checklist-item todo">⏳ Download offline maps</div>
+            <div class="checklist-item todo">⏳ Book Lock &amp; Go luggage</div>
           </div>
         </div>
       </div>
-      <div class="checklist-row">
-        <div class="checklist-item done">✅ Villa del Balbianello booked (Fri 14:00)</div>
-        <div class="checklist-item done">✅ Farewell dinner reserved in Lenno</div>
-        <div class="checklist-item todo">⏳ Download offline maps</div>
-        <div class="checklist-item todo">⏳ Book Lock & Go luggage</div>
-      </div>
 
-      <!-- Tabs -->
+      <!-- Tabs — always visible -->
       <nav class="tabs-bar" role="tablist">
         <button class="tab-btn active" role="tab" aria-selected="true" data-panel="overview" onclick="switchTab(event,'overview')">
           <span class="tab-icon">🧭</span> Overview
@@ -776,7 +867,10 @@
           <span class="tab-icon">🚆</span> Day 4
         </button>
         <button class="tab-btn" role="tab" data-panel="food" onclick="switchTab(event,'food')">
-          <span class="tab-icon">🍽️</span> Food & Info
+          <span class="tab-icon">🍽️</span> Food
+        </button>
+        <button class="tab-btn" role="tab" data-panel="info" onclick="switchTab(event,'info')">
+          <span class="tab-icon">🗺️</span> Info
         </button>
       </nav>
     </div>
@@ -1599,9 +1693,9 @@
     <div class="panel" id="panel-food">
 
       <div class="day-banner banner-food" data-emoji="🍝">
-        <div class="day-banner-kicker">Food & Practical Info</div>
-        <div class="day-banner-title">Restaurants, Groceries & Transport</div>
-        <div class="day-banner-sub">Open this tab whenever you need logistics or food ideas on the go</div>
+        <div class="day-banner-kicker">Food Guide</div>
+        <div class="day-banner-title">Restaurants &amp; Groceries</div>
+        <div class="day-banner-sub">Where to eat and shop at every village</div>
       </div>
 
       <!-- Dining tips -->
@@ -1808,6 +1902,17 @@
         </div>
       </div>
 
+    </div><!-- /panel-food -->
+
+    <!-- ╔══════════════ INFO ══════════════╗ -->
+    <div class="panel" id="panel-info">
+
+      <div class="day-banner" data-emoji="🗺️" style="background:linear-gradient(135deg,#0369a1,#0891b2);">
+        <div class="day-banner-kicker">Practical Info</div>
+        <div class="day-banner-title">Transport, Budget &amp; Tips</div>
+        <div class="day-banner-sub">Logistics on demand — open this whenever you need it</div>
+      </div>
+
       <!-- Transport cheat sheet -->
       <div class="section-label">🚌 Transport Cheat Sheet</div>
 
@@ -1995,18 +2100,48 @@
   </main>
 
   <script>
+    // ── Tab switching ──
     function switchTab(e, panelId) {
-      // Deactivate all
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-
-      // Activate clicked
       e.currentTarget.classList.add('active');
       document.getElementById('panel-' + panelId).classList.add('active');
-
-      // Scroll to top of page body smoothly
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    // ── Hero collapse (mobile only) ──
+    const _collapsible = document.getElementById('hero-collapsible');
+    const _toggleBtn   = document.getElementById('hero-toggle');
+    const _toggleLabel = document.getElementById('toggle-label');
+    const _subCompact  = document.getElementById('hero-sub-compact');
+    let _expanded = true;
+
+    function toggleHero() {
+      _expanded = !_expanded;
+      _collapsible.classList.toggle('collapsed', !_expanded);
+      _toggleBtn.setAttribute('aria-expanded', String(_expanded));
+      _toggleLabel.textContent = _expanded ? 'Less' : 'More';
+      _subCompact.style.display = _expanded ? 'none' : 'flex';
+    }
+
+    // Start collapsed on mobile
+    (function initHero() {
+      if (window.innerWidth <= 640) {
+        _expanded = true;
+        toggleHero();
+      } else {
+        _subCompact.style.display = 'none';
+      }
+    })();
+
+    window.addEventListener('resize', function() {
+      if (window.innerWidth > 640) {
+        _expanded = true;
+        _collapsible.classList.remove('collapsed');
+        _toggleBtn.setAttribute('aria-expanded', 'true');
+        _subCompact.style.display = 'none';
+      }
+    });
   </script>
 </body>
 </html>
