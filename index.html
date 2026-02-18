@@ -1,1425 +1,2012 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lake Como Complete Guide - April 2026</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 10px;
-        }
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            overflow: hidden;
-        }
-        header {
-            background: linear-gradient(135deg, #2c3e50, #3498db);
-            color: white;
-            padding: 30px 20px;
-            text-align: center;
-        }
-        header h1 { font-size: 2em; margin-bottom: 10px; }
-        header p { font-size: 1.1em; opacity: 0.9; }
+  <meta charset="UTF-8" />
+  <title>Lake Como – Apr 16–19, 2026</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --white: #ffffff;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-400: #9ca3af;
+      --gray-500: #6b7280;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --gray-900: #111827;
 
-        .tabs {
-            display: flex;
-            background: #f8f9fa;
-            border-bottom: 3px solid #3498db;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-        .tab-btn {
-            flex: 1;
-            min-width: 95px;
-            padding: 14px 6px;
-            background: #f8f9fa;
-            border: none;
-            cursor: pointer;
-            font-size: 11px;
-            font-weight: 600;
-            color: #555;
-            transition: all 0.3s;
-            border-right: 1px solid #ddd;
-        }
-        .tab-btn:hover { background: #e9ecef; }
-        .tab-btn.active {
-            background: white;
-            color: #3498db;
-            border-bottom: 3px solid #3498db;
-            margin-bottom: -3px;
-        }
+      --indigo: #6366f1;
+      --indigo-light: #eef2ff;
+      --orange: #f97316;
+      --orange-light: #fff7ed;
+      --sky: #0ea5e9;
+      --sky-light: #f0f9ff;
+      --emerald: #10b981;
+      --emerald-light: #ecfdf5;
+      --violet: #8b5cf6;
+      --violet-light: #f5f3ff;
+      --rose: #f43f5e;
+      --rose-light: #fff1f2;
+      --amber: #f59e0b;
+      --amber-light: #fffbeb;
 
-        .content {
-            padding: 20px;
-            max-height: 75vh;
-            overflow-y: auto;
-        }
-        .tab-content {
-            display: none;
-            animation: fadeIn 0.5s;
-        }
-        .tab-content.active { display: block; }
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+      --radius-pill: 999px;
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+      --shadow-xs: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.09);
+      --shadow-md: 0 4px 18px rgba(0,0,0,0.10);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+    }
 
-        .day-header {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-        }
-        .day-header h2 { font-size: 1.6em; margin-bottom: 5px; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-        .timeline-item {
-            margin-bottom: 20px;
-            padding: 18px;
-            border-left: 5px solid #ddd;
-            background: #f8f9fa;
-            border-radius: 8px;
-            transition: all 0.3s;
-        }
-        .timeline-item:hover {
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            transform: translateX(5px);
-        }
-        .timeline-item.transport {
-            border-left-color: #3498db;
-            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
-        }
-        .timeline-item.activity {
-            border-left-color: #27ae60;
-            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
-        }
-        .timeline-item.meal {
-            border-left-color: #f39c12;
-            background: linear-gradient(135deg, #fff3cd 0%, #ffe8a1 100%);
-        }
+    html { scroll-behavior: smooth; }
 
-        .time {
-            font-weight: bold;
-            color: #2c3e50;
-            font-size: 1.15em;
-            margin-bottom: 8px;
-            display: inline-block;
-            padding: 5px 12px;
-            background: rgba(255,255,255,0.7);
-            border-radius: 20px;
-        }
-        .item-title {
-            font-size: 1.25em;
-            font-weight: 600;
-            margin-bottom: 10px;
-            color: #2c3e50;
-        }
-        .item-description {
-            margin-bottom: 12px;
-            color: #555;
-            line-height: 1.7;
-        }
-        .item-description ul { margin-left: 20px; margin-top: 10px; }
-        .item-description li { margin-bottom: 8px; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--gray-50);
+      color: var(--gray-800);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
 
-        .restaurant-box, .landmark-box, .store-box {
-            background: rgba(255,255,255,0.6);
-            padding: 12px;
-            border-radius: 8px;
-            margin-top: 10px;
-        }
-        .restaurant-box { border-left: 3px solid #f39c12; }
-        .landmark-box { border-left: 3px solid #9b59b6; }
-        .store-box { border-left: 4px solid #16a085; }
+    a { color: var(--sky); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
-        .restaurant-name, .store-name {
-            font-weight: 600;
-            font-size: 1.05em;
-        }
-        .restaurant-name { color: #e67e22; }
-        .store-name { color: #16a085; }
+    /* ─── Hero ─── */
+    .hero {
+      background: linear-gradient(135deg, #0369a1 0%, #0891b2 40%, #0d9488 100%);
+      color: white;
+      padding: 28px 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-lg);
+    }
 
-        .map-link {
-            display: inline-block;
-            margin: 8px 8px 0 0;
-            padding: 10px 18px;
-            background: #3498db;
-            color: white;
-            text-decoration: none;
-            border-radius: 25px;
-            font-size: 0.9em;
-            transition: all 0.3s;
-            font-weight: 500;
-        }
-        .map-link:hover {
-            background: #2980b9;
-            transform: scale(1.05);
-        }
-        .map-link.restaurant { background: #e67e22; }
-        .map-link.restaurant:hover { background: #d35400; }
-        .map-link.store { background: #16a085; }
-        .map-link.store:hover { background: #138d75; }
+    .hero-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
 
-        .info-box {
-            background: #fff3cd;
-            border-left: 5px solid #f39c12;
-            padding: 18px;
-            margin: 20px 0;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-        }
-        .info-box.important {
-            background: #ffebee;
-            border-left-color: #e74c3c;
-        }
-        .info-box.tip {
-            background: #e1f5fe;
-            border-left-color: #03a9f4;
-        }
-        .info-box h3 {
-            color: #2c3e50;
-            margin-bottom: 12px;
-            font-size: 1.2em;
-        }
-        .info-box ul { margin-left: 20px; }
-        .info-box li { margin-bottom: 8px; }
-        .info-box p { margin-bottom: 10px; }
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
 
-        .badge {
-            display: inline-block;
-            padding: 4px 10px;
-            background: #3498db;
-            color: white;
-            border-radius: 12px;
-            font-size: 0.85em;
-            margin-left: 8px;
-            font-weight: 500;
-        }
-        .badge.price { background: #27ae60; }
-        .badge.distance { background: #e74c3c; }
+    .hero-flag {
+      font-size: 2.4rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
 
-        .print-btn {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            padding: 15px 25px;
-            background: #27ae60;
-            color: white;
-            border: none;
-            border-radius: 50px;
-            font-size: 1em;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            z-index: 1000;
-            font-weight: 600;
-        }
-        .print-btn:hover {
-            background: #229954;
-            transform: scale(1.05);
-        }
+    .hero-text { flex: 1; }
 
-        @media (max-width: 768px) {
-            body { padding: 5px; }
-            header h1 { font-size: 1.5em; }
-            .tab-btn {
-                font-size: 10px;
-                padding: 12px 4px;
-                min-width: 75px;
-            }
-            .content { padding: 15px; }
-            .print-btn {
-                bottom: 15px;
-                right: 15px;
-                padding: 12px 20px;
-                font-size: 0.9em;
-            }
-        }
+    .hero-title {
+      font-size: clamp(1.25rem, 4vw, 1.65rem);
+      font-weight: 750;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
 
-        @media print {
-            body { background: white; padding: 0; }
-            .container { box-shadow: none; }
-            .tabs, .print-btn { display: none; }
-            .tab-content {
-                display: block !important;
-                page-break-after: always;
-            }
-        }
-    </style>
+    .hero-sub {
+      font-size: 0.88rem;
+      opacity: 0.88;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hero-sub span {
+      background: rgba(255,255,255,0.18);
+      border-radius: var(--radius-pill);
+      padding: 3px 9px;
+      font-size: 0.8rem;
+    }
+
+    .checklist-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .checklist-item {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .checklist-item.done {
+      background: rgba(74,222,128,0.22);
+      border: 1px solid rgba(74,222,128,0.5);
+      color: #bbf7d0;
+    }
+
+    .checklist-item.todo {
+      background: rgba(251,191,36,0.2);
+      border: 1px solid rgba(251,191,36,0.5);
+      color: #fde68a;
+    }
+
+    /* ─── Tabs ─── */
+    .tabs-bar {
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-bottom: 0;
+    }
+
+    .tabs-bar::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex-shrink: 0;
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,0.72);
+      font-size: 0.84rem;
+      font-weight: 550;
+      padding: 10px 16px;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover { color: white; }
+
+    .tab-btn.active {
+      color: white;
+      border-bottom-color: white;
+      font-weight: 700;
+    }
+
+    .tab-icon { font-size: 1rem; }
+
+    /* ─── Main wrapper ─── */
+    .page-body {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 22px 14px 48px;
+    }
+
+    /* ─── Tab panels ─── */
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* ─── Day header banner ─── */
+    .day-banner {
+      border-radius: var(--radius-xl);
+      padding: 22px 22px 18px;
+      margin-bottom: 20px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .day-banner::after {
+      content: attr(data-emoji);
+      position: absolute;
+      right: 16px;
+      bottom: -6px;
+      font-size: 4.5rem;
+      opacity: 0.2;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .day-banner-kicker {
+      font-size: 0.78rem;
+      opacity: 0.85;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 4px;
+    }
+
+    .day-banner-title {
+      font-size: clamp(1.15rem, 3.5vw, 1.5rem);
+      font-weight: 750;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+
+    .day-banner-sub {
+      font-size: 0.86rem;
+      opacity: 0.88;
+    }
+
+    .banner-d1 { background: linear-gradient(135deg, #f97316, #fb923c); }
+    .banner-d2 { background: linear-gradient(135deg, #0ea5e9, #38bdf8); }
+    .banner-d3 { background: linear-gradient(135deg, #10b981, #34d399); }
+    .banner-d4 { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
+    .banner-food { background: linear-gradient(135deg, #f43f5e, #fb7185); }
+    .banner-overview { background: linear-gradient(135deg, #6366f1, #818cf8); }
+
+    /* ─── Cards ─── */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-200);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 680;
+      color: var(--gray-800);
+      line-height: 1.3;
+    }
+
+    .card-subtitle {
+      font-size: 0.78rem;
+      color: var(--gray-400);
+      margin-top: 1px;
+    }
+
+    .card-body {
+      font-size: 0.86rem;
+      color: var(--gray-600, #4b5563);
+      line-height: 1.75;
+    }
+
+    .card-body strong { color: var(--gray-800); }
+
+    /* ─── Grid layouts ─── */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* ─── Timeline steps ─── */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--gray-200);
+      border-radius: 2px;
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .tl-item:last-child { margin-bottom: 0; }
+
+    .tl-dot {
+      position: absolute;
+      left: -22px;
+      top: 4px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--gray-300);
+      z-index: 1;
+    }
+
+    .tl-dot.active-dot { border-color: var(--orange); background: var(--orange); }
+    .tl-dot.sky-dot { border-color: var(--sky); background: var(--sky); }
+    .tl-dot.green-dot { border-color: var(--emerald); background: var(--emerald); }
+    .tl-dot.violet-dot { border-color: var(--violet); background: var(--violet); }
+
+    .tl-time {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 2px;
+    }
+
+    .tl-heading {
+      font-size: 0.95rem;
+      font-weight: 680;
+      color: var(--gray-800);
+      margin-bottom: 3px;
+    }
+
+    .tl-body {
+      font-size: 0.84rem;
+      color: var(--gray-500);
+      line-height: 1.7;
+    }
+
+    /* ─── Chips / badges ─── */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      font-size: 0.77rem;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-weight: 550;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chip-orange { background: var(--orange-light); color: #c2410c; }
+    .chip-sky { background: var(--sky-light); color: #0369a1; }
+    .chip-green { background: var(--emerald-light); color: #065f46; }
+    .chip-violet { background: var(--violet-light); color: #5b21b6; }
+    .chip-rose { background: var(--rose-light); color: #be123c; }
+    .chip-amber { background: var(--amber-light); color: #92400e; }
+    .chip-gray { background: var(--gray-100); color: var(--gray-600, #4b5563); }
+    .chip-indigo { background: var(--indigo-light); color: #3730a3; }
+
+    /* ─── Alert boxes ─── */
+    .alert {
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.84rem;
+      line-height: 1.65;
+    }
+
+    .alert-icon { font-size: 1.05rem; flex-shrink: 0; margin-top: 1px; }
+
+    .alert-red {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .alert-amber {
+      background: var(--amber-light);
+      border: 1px solid #fde68a;
+      color: #78350f;
+    }
+
+    .alert-green {
+      background: var(--emerald-light);
+      border: 1px solid #a7f3d0;
+      color: #064e3b;
+    }
+
+    .alert-blue {
+      background: var(--sky-light);
+      border: 1px solid #bae6fd;
+      color: #0c4a6e;
+    }
+
+    /* ─── Map links ─── */
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--sky);
+      background: var(--sky-light);
+      border-radius: var(--radius-pill);
+      padding: 3px 9px;
+      margin-top: 5px;
+    }
+
+    .map-link:hover { background: #bae6fd; text-decoration: none; }
+
+    /* ─── Info rows ─── */
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .info-pill {
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--gray-100);
+      color: var(--gray-700);
+      border: 1px solid var(--gray-200);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* ─── Section titles ─── */
+    .section-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gray-400);
+      margin: 20px 0 8px;
+    }
+
+    /* ─── Stat cards ─── */
+    .stat-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-200);
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.77rem;
+      color: var(--gray-400);
+      font-weight: 550;
+    }
+
+    /* ─── Fact cards (highlight tips) ─── */
+    .fact-card {
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .fact-emoji {
+      font-size: 1.5rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .fact-content { flex: 1; }
+
+    .fact-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .fact-body {
+      font-size: 0.82rem;
+      line-height: 1.65;
+      opacity: 0.85;
+    }
+
+    /* ─── Divider ─── */
+    .divider {
+      height: 1px;
+      background: var(--gray-200);
+      margin: 16px 0;
+    }
+
+    /* ─── Tables ─── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      margin-top: 6px;
+    }
+
+    th {
+      text-align: left;
+      padding: 7px 8px;
+      font-weight: 650;
+      color: var(--gray-500);
+      border-bottom: 2px solid var(--gray-200);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    td {
+      padding: 8px 8px;
+      border-bottom: 1px solid var(--gray-100);
+      color: var(--gray-700);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    /* ─── Phrase table ─── */
+    .phrase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 500px) {
+      .phrase-grid { grid-template-columns: 1fr; }
+    }
+
+    .phrase-item {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+    }
+
+    .phrase-italian {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--gray-800);
+    }
+
+    .phrase-english {
+      font-size: 0.78rem;
+      color: var(--gray-400);
+    }
+
+    /* ─── Emergency cards ─── */
+    .emergency-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 500px) {
+      .emergency-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .em-card {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .em-num {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #dc2626;
+      line-height: 1;
+    }
+
+    .em-label {
+      font-size: 0.72rem;
+      color: #991b1b;
+      margin-top: 3px;
+    }
+
+    /* ─── Grocery list ─── */
+    .grocery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 500px) {
+      .grocery-grid { grid-template-columns: 1fr; }
+    }
+
+    .grocery-item {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gray-700);
+    }
+
+    /* ─── Highlight strip ─── */
+    .highlight-strip {
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--gray-800);
+    }
+
+    .hs-icon { font-size: 1.4rem; flex-shrink: 0; }
+
+    /* ─── Spot cards ─── */
+    .spot-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-xs);
+      border: 1px solid var(--gray-200);
+      margin-bottom: 10px;
+    }
+
+    .spot-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .spot-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gray-800);
+    }
+
+    .spot-body {
+      font-size: 0.82rem;
+      color: var(--gray-500);
+      line-height: 1.65;
+    }
+
+    /* Color accents for icons */
+    .bg-orange { background: var(--orange-light); }
+    .bg-sky { background: var(--sky-light); }
+    .bg-green { background: var(--emerald-light); }
+    .bg-violet { background: var(--violet-light); }
+    .bg-rose { background: var(--rose-light); }
+    .bg-amber { background: var(--amber-light); }
+    .bg-indigo { background: var(--indigo-light); }
+
+    .text-orange { color: var(--orange); }
+    .text-sky { color: var(--sky); }
+    .text-green { color: var(--emerald); }
+    .text-violet { color: var(--violet); }
+    .text-rose { color: var(--rose); }
+    .text-amber { color: var(--amber); }
+    .text-indigo { color: var(--indigo); }
+
+    /* ─── Utility ─── */
+    .mt-4 { margin-top: 4px; }
+    .mt-6 { margin-top: 6px; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .mt-16 { margin-top: 16px; }
+    .mb-8 { margin-bottom: 8px; }
+    .mb-12 { margin-bottom: 12px; }
+    .fw-700 { font-weight: 700; }
+    .fs-sm { font-size: 0.82rem; }
+    .color-muted { color: var(--gray-400); }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>🇮🇹 Lake Como Complete Guide</h1>
-            <p>April 16-19, 2026 | Colonno Airbnb | All Details</p>
-        </header>
 
-        <div class="tabs">
-            <button class="tab-btn active" onclick="showTab('overview')">Overview</button>
-            <button class="tab-btn" onclick="showTab('day1')">Day 1</button>
-            <button class="tab-btn" onclick="showTab('day2')">Day 2</button>
-            <button class="tab-btn" onclick="showTab('day3')">Day 3</button>
-            <button class="tab-btn" onclick="showTab('day4')">Day 4</button>
-            <button class="tab-btn" onclick="showTab('restaurants')">Dining</button>
-            <button class="tab-btn" onclick="showTab('grocery')">Grocery</button>
-            <button class="tab-btn" onclick="showTab('practical')">Practical</button>
+  <!-- ═══════════════════ HERO ═══════════════════ -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div class="hero-text">
+          <div class="hero-title">🇮🇹 Lake Como Adventure</div>
+          <div class="hero-sub">
+            <span>📅 Apr 16–19, 2026</span>
+            <span>🏡 Colonno Airbnb</span>
+            <span>⛴️ Ferries & buses only</span>
+            <span>🌤️ 15–20°C</span>
+          </div>
         </div>
-
-        <div class="content">
-            <!-- OVERVIEW TAB -->
-            <div id="overview" class="tab-content active">
-                <div class="day-header">
-                    <h2>Trip Overview</h2>
-                    <p>Your complete 4-day Lake Como adventure</p>
-                </div>
-
-                <div class="info-box">
-                    <h3>📋 Quick Facts</h3>
-                    <ul>
-                        <li><strong>Dates:</strong> April 16-19, 2026 (3 nights, 4 days)</li>
-                        <li><strong>Base:</strong> Colonno Airbnb (Western Shore)</li>
-                        <li><strong>Transport:</strong> Public ferries & buses only</li>
-                        <li><strong>Weather:</strong> 15-20°C (59-68°F), pleasant spring</li>
-                        <li><strong>Arrival:</strong> Como 8:00 AM → Store luggage → Explore Como → Bus 14:10 to Colonno</li>
-                        <li><strong>Departure:</strong> Colonno 7:00 AM bus → Como 7:50 AM</li>
-                    </ul>
-                </div>
-
-                <div class="info-box important">
-                    <h3>⚠️ MUST DO BEFORE TRIP</h3>
-                    <ul>
-                        <li><strong>✅ Book Villa del Balbianello:</strong> fondoambiente.it - 2:00 PM slot, Friday April 18</li>
-                        <li><strong>✅ Reserve Friday dinner:</strong> Ristorante Giglio, Lenno</li>
-                        <li><strong>✅ Download offline maps:</strong> Google Maps - Como, Colonno, Menaggio, Bellagio areas</li>
-                        <li><strong>✅ Book Lock and Go:</strong> Luggage storage for Day 1 (lockandgo.it/en)</li>
-                        <li><strong>✅ Confirm Airbnb check-in time:</strong> Usually after 16:00</li>
-                    </ul>
-                </div>
-
-                <div class="timeline-item activity">
-                    <div class="item-title">🗓️ Daily Summary</div>
-                    <div class="item-description">
-                        <p><strong>Day 1 (Wed Apr 16):</strong> Arrival Como 8:00 → Lock luggage at Lock and Go → Explore Como city (Duomo, Piazza Cavour) → Bus 14:10 to Colonno → Check-in 16:00 → Grocery shopping Argegno → Explore village</p>
-
-                        <p><strong>Day 2 (Thu Apr 17):</strong> Greenway Walk 8:30 (Colonno → Ossuccio → Lenno, 3.5km) → Ferry to Menaggio 11:45 → Lunch (Ni Sushi or Italian) → Explore Menaggio → Bus back 17:30</p>
-
-                        <p><strong>Day 3 (Fri Apr 18):</strong> Ferry to Bellagio 9:00 → Explore Bellagio (Villa Melzi, Punta Spartivento) → Ferry to Lenno 13:15 → Villa del Balbianello 14:00-16:30 (PRE-BOOKED!) → Farewell dinner</p>
-
-                        <p><strong>Day 4 (Sat Apr 19):</strong> Early checkout → Bus 7:00 AM to Como → Arrive 7:50 AM → Continue journey</p>
-                    </div>
-                </div>
-
-                <div class="info-box important">
-                    <h3>⚠️ CRITICAL WARNINGS</h3>
-                    <ul>
-                        <li><strong>Luggage Day 1:</strong> Como station has NO lockers - MUST use Lock and Go (€5-7/day)</li>
-                        <li><strong>Airbnb check-in:</strong> After 16:00 - you arrive 15:00, may wait 1 hour</li>
-                        <li><strong>Cash essential:</strong> Withdraw €100-150 in Como - villages have NO ATMs</li>
-                        <li><strong>Bus tickets:</strong> MUST VALIDATE in yellow machine (€50+ fine!)</li>
-                        <li><strong>Villa del Balbianello:</strong> Books out weeks ahead - reserve NOW!</li>
-                        <li><strong>Restaurant siesta:</strong> Most close 15:00-19:00</li>
-                        <li><strong>Last transport:</strong> Bus 23:15, Ferry 23:00</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- DAY 1 TAB -->
-            <div id="day1" class="tab-content">
-                <div class="day-header">
-                    <h2>Day 1 - Wednesday, April 16</h2>
-                    <p>Arrival, Luggage Storage, Como & Colonno</p>
-                </div>
-
-                <div class="info-box important">
-                    <h3>🎒 LUGGAGE STORAGE - Lock and Go</h3>
-                    <p><strong>Como San Giovanni has NO station lockers!</strong> Use Lock and Go:</p>
-                    <ul>
-                        <li><strong>Service:</strong> Lock and Go - 24/7 automated luggage storage</li>
-                        <li><strong>Location 1:</strong> Near Como San Giovanni station (3 min walk)</li>
-                        <li><strong>Location 2:</strong> Lungo Lario Trento lakefront (recommended - near bus)</li>
-                        <li><strong>Cost:</strong> €5-7 per bag per day</li>
-                        <li><strong>How it works:</strong> Book online or on-site → Get locker code → Store bags</li>
-                        <li><strong>Website:</strong> lockandgo.it/en</li>
-                        <li><strong>Alternatives:</strong> Bounce, Radical Storage (similar prices)</li>
-                    </ul>
-                    <a href="https://www.google.com/maps/search/Lock+and+Go+luggage+storage+Como+Italy" target="_blank" class="map-link">📍 Lock and Go Locations</a>
-                </div>
-
-                <div class="timeline-item transport">
-                    <div class="time">⏰ 8:00 AM</div>
-                    <div class="item-title">🚂 Arrive Como San Giovanni</div>
-                    <div class="item-description">
-                        <p>Exit station → Walk 3 min to Lock and Go OR take bus to lakefront</p>
-                        <p><strong>To city center:</strong> 15 min walk downhill OR bus #1/#4/#7 (€1.30, 5 min)</p>
-                    </div>
-                    <a href="https://www.google.com/maps/place/Como+San+Giovanni+Railway+Station" target="_blank" class="map-link">📍 Como Station</a>
-                </div>
-
-                <div class="timeline-item transport">
-                    <div class="time">⏰ 8:15</div>
-                    <div class="item-title">🔒 Store Luggage</div>
-                    <div class="item-description">
-                        <p>Drop bags at Lock and Go lakefront location (recommended)</p>
-                        <p><strong>Keep receipt/code safe!</strong> Collect bags at 13:30</p>
-                        <p>Now explore Como hands-free! 🎉</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item activity">
-                    <div class="time">⏰ 8:30-13:30</div>
-                    <div class="item-title">🏛️ Explore Como City (5 hours)</div>
-                    <div class="item-description">
-                        <div class="landmark-box">
-                            <strong>🏰 Duomo di Como</strong> - Gothic-Renaissance cathedral (1396-1740)
-                            <br>Free entry | Open 7:30-19:00 | 30-45 min visit
-                            <br><em>See: Pliny Elder/Younger statues on facade, rose window</em>
-                        </div>
-
-                        <div class="landmark-box">
-                            <strong>🏛️ Broletto</strong> - 13th century striped marble town hall
-                            <br>Next to Duomo | Exterior only | 10 min
-                        </div>
-
-                        <div class="landmark-box">
-                            <strong>⛪ Basilica di San Fedele</strong> - 12th century Romanesque church
-                            <br>5 min walk from Duomo | Charming medieval square | 20 min
-                        </div>
-
-                        <div class="landmark-box">
-                            <strong>⚡ Piazza Cavour</strong> - Main lakefront square
-                            <br>Alessandro Volta statue, cafés, lake views
-                            <br><em>Perfect for morning coffee!</em>
-                        </div>
-
-                        <div class="landmark-box">
-                            <strong>🌊 Lakefront Promenade</strong> - Via Lungo Lario
-                            <br>1 km walkable waterfront | Photos, gelato, views
-                        </div>
-                    </div>
-                    <a href="https://www.google.com/maps/place/Como+Cathedral" target="_blank" class="map-link">🏰 Duomo</a>
-                    <a href="https://www.google.com/maps/place/Piazza+Cavour,+Como" target="_blank" class="map-link">📍 Piazza Cavour</a>
-                </div>
-
-                <div class="timeline-item meal">
-                    <div class="time">⏰ 12:00-13:30</div>
-                    <div class="item-title">🍝 Quick Lunch in Como</div>
-                    <div class="item-description">
-                        <div class="restaurant-box">
-                            <span class="restaurant-name">🍕 Ristorante Le Colonne</span>
-                            <span class="badge price">€€</span>
-                            <br>Italian, Seafood, Pizza | Near Piazza Cavour
-                            <br>Quick service, outdoor veranda
-                        </div>
-                    </div>
-                    <a href="https://www.google.com/maps/search/restaurants+Piazza+Cavour+Como" target="_blank" class="map-link restaurant">🍽️ Como Restaurants</a>
-                </div>
-
-                <div class="timeline-item transport">
-                    <div class="time">⏰ 13:30</div>
-                    <div class="item-title">🎒 Collect Luggage & Bus Stop</div>
-                    <div class="item-description">
-                        <p>Return to Lock and Go → Collect bags → Walk to bus stop</p>
-                        <p><strong>Bus stop:</strong> Piazza Matteotti or Lungo Lario (lakefront)</p>
-                    </div>
-                </div>
-
-                <div class="info-box">
-                    <h3>🚌 Bus C10 to Colonno</h3>
-                    <ul>
-                        <li><strong>Departure:</strong> 14:10 (arrives Colonno 15:00)</li>
-                        <li><strong>Alternative:</strong> 15:24 (arrives 16:15 - may be tight)</li>
-                        <li><strong>Duration:</strong> 50 minutes</li>
-                        <li><strong>Cost:</strong> €3.50 per person</li>
-                        <li><strong>Buy ticket:</strong> Tabacchi or on board (cash)</li>
-                        <li><strong>MUST VALIDATE:</strong> Yellow machine when boarding!</li>
-                        <li><strong>Tip:</strong> Sit RIGHT side for lake views</li>
-                    </ul>
-                </div>
-
-                <div class="timeline-item transport">
-                    <div class="time">⏰ 14:10</div>
-                    <div class="item-title">🚌 Board C10 Bus</div>
-                    <div class="item-description">
-                        <p>Scenic 50-min ride: Como → Cernobbio → Laglio (Clooney's villa!) → Argegno → COLONNO</p>
-                        <p><strong>Your stop:</strong> "Colonno - Piazza Matteotti"</p>
-                    </div>
-                    <a href="https://www.google.com/maps/dir/Como,+Italy/Colonno,+Como,+Italy" target="_blank" class="map-link">🚌 Como → Colonno</a>
-                </div>
-
-                <div class="timeline-item activity">
-                    <div class="time">⏰ 15:00-16:00</div>
-                    <div class="item-title">⏳ Arrive & Wait for Check-in</div>
-                    <div class="item-description">
-                        <p>Arrive Colonno 15:00 - Airbnb check-in usually after 16:00</p>
-                        <p><strong>While waiting:</strong> Explore village, sit by lake, walk to Sala Comacina (5 min)</p>
-                    </div>
-                    <a href="https://www.google.com/maps/place/Colonno,+Como,+Italy" target="_blank" class="map-link">📍 Colonno</a>
-                </div>
-
-                <div class="timeline-item activity">
-                    <div class="time">⏰ 16:00-17:00</div>
-                    <div class="item-title">🏠 Airbnb Check-in & Settle</div>
-                    <div class="item-description">
-                        <p>Check in, unpack, test Wi-Fi, charge devices, get oriented</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item activity">
-                    <div class="time">⏰ 17:00-18:00</div>
-                    <div class="item-title">🛒 GROCERY SHOPPING - Argegno</div>
-                    <div class="item-description">
-                        <p><strong>Essential for Airbnb!</strong> Walk 5-10 min to Argegno</p>
-
-                        <div class="store-box">
-                            <span class="store-name">🛒 Bazar Argegno</span>
-                            <span class="badge distance">1 km</span>
-                            <br><strong>Address:</strong> Via Cacciatori delle Alpi 53
-                            <br><strong>Hours:</strong> Mon-Fri 8:30-12:00, 16:00-18:00 | Sat 8:30-19:00 | Sun 8:30-12:00
-                            <br><strong>Sells:</strong> Groceries, snacks, drinks, bus tickets!
-                        </div>
-
-                        <p><strong>Buy:</strong> Bread, butter, jam, milk, coffee, juice, yogurt, cheese, salami, fruit, pasta, water, wine</p>
-                        <p><strong>Tip:</strong> Bring reusable bag! (Plastic bags €0.10-0.20)</p>
-                    </div>
-                    <a href="https://www.google.com/maps/search/Bazar+minimarket+Argegno" target="_blank" class="map-link store">🛒 Bazar Argegno</a>
-                </div>
-
-                <div class="timeline-item activity">
-                    <div class="time">⏰ 18:00-19:00</div>
-                    <div class="item-title">🚶 Explore Colonno Village</div>
-                    <div class="item-description">
-                        <div class="landmark-box">
-                            <strong>⛪ Chiesa San Michele Arcangelo</strong> - Historic parish church
-                        </div>
-                        <div class="landmark-box">
-                            <strong>🏘️ Old Fishermen Houses</strong> - Colorful traditional architecture
-                        </div>
-                        <div class="landmark-box">
-                            <strong>💦 Camoggia Waterfall</strong> - 10 min walk uphill, small scenic falls
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-item meal">
-                    <div class="time">⏰ 19:30-21:00</div>
-                    <div class="item-title">🍝 Dinner</div>
-                    <div class="item-description">
-                        <p><strong>Recommended:</strong> Cook at Airbnb (tired from travel)</p>
-                        <p><strong>Alternative:</strong> Lido di Sala Comacina (5 min walk)</p>
-                    </div>
-                </div>
-
-                <div class="info-box tip">
-                    <h3>💤 Early Night!</h3>
-                    <p>Rest well - tomorrow's Greenway walk starts 8:30 AM. Set alarm for 7:00 AM!</p>
-                </div>
-            </div>
-
-            <!-- DAY 2 TAB -->
-            <div id="day2" class="tab-content">
-                <div class="day-header">
-                    <h2>Day 2 - Thursday, April 17</h2>
-                    <p>Greenway Walk & Menaggio</p>
-                </div>
-
-                <div class="info-box important">
-                    <h3>🥾 Greenway del Lago di Como</h3>
-                    <p><strong>Route:</strong> Colonno → Sala Comacina → Ossuccio → Lenno (3.5 km)</p>
-                    <ul>
-                        <li><strong>Duration:</strong> 1.5-2 hours relaxed pace</li>
-                        <li><strong>Difficulty:</strong> Easy, flat lakeside path</li>
-                        <li><strong>Surface:</strong> Paved, ancient Roman Via Regina</li>
-                        <li><strong>Best time:</strong> 8:30 AM (good light, cool, fewer people)</li>
-                        <li><strong>Bring:</strong> Water 1L, snacks, camera, sunscreen, light jacket</li>
-                    </ul>
-                </div>
-
-                <div class="timeline-item activity">
-                    <div class="time">⏰ 7:00-8:30</div>
-                    <div class="item-title">☕ Breakfast & Prepare</div>
-                    <div class="item-description">
-                        <p>Breakfast at Airbnb with groceries. Pack daypack: water, snacks, camera, jacket, sunscreen, phone.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item activity">
-                    <div class="time">⏰ 8:30-10:30</div>
-                    <div class="item-title">🥾 Greenway Walk</div>
-                    <div class="item-description">
-                        <p>Follow green "Greenway" signs along ancient Via Regina</p>
-
-                        <div class="landmark-box">
-                            <strong>📍 Colonno</strong> (km 0) - Start at lakefront
-                        </div>
-
-                        <div class="landmark-box">
-                            <strong>📍 Sala Comacina</strong> (km 0.8, 10 min)
-                            <br>Church of San Lorenzo, Isola Comacina views
-                        </div>
-
-                        <div class="landmark-box">
-                            <strong>📍 Ossuccio</strong> (km 2.0, 25 min) ⭐ MAIN HIGHLIGHT!
-                            <br>Chiesa Santa Maria Maddalena - ICONIC bell tower (11th century)
-                            <br>Sacro Monte UNESCO site, best Isola Comacina views
-                            <br><em>Stop 20-30 min for photos - THIS IS THE SPOT!</em>
-                        </div>
-
-                        <div class="landmark-box">
-                            <strong>📍 Lenno</strong> (km 3.5, 45 min) - Finish at ferry terminal
-                            <br>Historic villas, Palazzo Brentano, charming lakeside town
-                        </div>
-                    </div>
-                    <a href="https://www.google.com/maps/dir/Colonno,+Como/Ossuccio,+Como/Lenno,+Como" target="_blank" class="map-link">🥾 Greenway Route</a>
-                    <a href="https://www.google.com/maps/place/Chiesa+di+Santa+Maria+Maddalena,+Ossuccio" target="_blank" class="map-link">⛪ Ossuccio Church</a>
-                </div>
-
-                <div class="timeline-item meal">
-                    <div class="time">⏰ 10:30-11:30</div>
-                    <div class="item-title">☕ Coffee Break - Lenno</div>
-                    <div class="item-description">
-                        <p>Relax at lakeside café, use restroom, explore Lenno briefly</p>
-                        <p>Walk to ferry terminal, buy ticket to Menaggio</p>
-                    </div>
-                    <a href="https://www.google.com/maps/search/cafe+Lenno+Lake+Como" target="_blank" class="map-link restaurant">☕ Lenno Cafés</a>
-                </div>
-
-                <div class="timeline-item transport">
-                    <div class="time">⏰ 11:45</div>
-                    <div class="item-title">⛴️ Ferry: Lenno → Menaggio</div>
-                    <div class="item-description">
-                        <p><strong>Duration:</strong> 20 minutes | <strong>Cost:</strong> €5-6</p>
-                        <p>Beautiful lake crossing with mountain views!</p>
-                    </div>
-                    <a href="https://www.google.com/maps/dir/Lenno+Ferry+Terminal/Menaggio+Ferry+Terminal" target="_blank" class="map-link">⛴️ Ferry Route</a>
-                </div>
-
-                <div class="timeline-item activity">
-                    <div class="time">⏰ 12:05-17:00</div>
-                    <div class="item-title">🏰 Explore Menaggio</div>
-                    <div class="item-description">
-                        <div class="landmark-box">
-                            <strong>🏛️ Piazza Garibaldi</strong> - Main square, cafés, shops
-                        </div>
-                        <div class="landmark-box">
-                            <strong>🌊 Lakefront Promenade</strong> - Long scenic walk, mountain backdrop
-                        </div>
-                        <div class="landmark-box">
-                            <strong>🏘️ Historic Center</strong> - Via Calvi shopping street
-                        </div>
-
-                        <p><strong>Activities:</strong> Walk promenade (30 min), shop Via Calvi, gelato, relax by lake, photos</p>
-                    </div>
-                    <a href="https://www.google.com/maps/place/Piazza+Garibaldi,+Menaggio" target="_blank" class="map-link">🏛️ Piazza Garibaldi</a>
-                </div>
-
-                <div class="timeline-item meal">
-                    <div class="time">⏰ 12:30-14:00</div>
-                    <div class="item-title">🍽️ Lunch in Menaggio</div>
-                    <div class="item-description">
-                        <p><strong>ASIAN OPTION:</strong></p>
-                        <div class="restaurant-box">
-                            <span class="restaurant-name">🍣 Ni Sushi</span>
-                            <span class="badge price">€€-€€€</span>
-                            <span class="badge">Japanese</span>
-                            <br><strong>Rating:</strong> 4.6★ (77 reviews) "Wonderful and authentic"
-                            <br><strong>Cuisine:</strong> Japanese, Sushi, Seafood
-                            <br><strong>Location:</strong> Menaggio center
-                            <br><em>Only Asian restaurant in Lake Como villages!</em>
-                        </div>
-
-                        <p><strong>ITALIAN OPTIONS:</strong></p>
-                        <div class="restaurant-box">
-                            <span class="restaurant-name">⭐ Osteria il Pozzo</span>
-                            <span class="badge price">€€-€€€</span>
-                            <br>Italian, European | "Excellent food & service!"
-                        </div>
-
-                        <div class="restaurant-box">
-                            <span class="restaurant-name">🍕 La Trattoria Costantin</span>
-                            <span class="badge price">€€</span>
-                            <br>Amazing pizzas, fast service, town center
-                        </div>
-                    </div>
-                    <a href="https://www.google.com/maps/search/Ni+Sushi+Menaggio" target="_blank" class="map-link restaurant">🍣 Ni Sushi</a>
-                    <a href="https://www.google.com/maps/search/Osteria+il+Pozzo+Menaggio" target="_blank" class="map-link restaurant">🍽️ Osteria il Pozzo</a>
-                </div>
-
-                <div class="timeline-item activity">
-                    <div class="time">⏰ 14:00-17:00</div>
-                    <div class="item-title">🛍️ Afternoon Activities</div>
-                    <div class="item-description">
-                        <p>Gelato 🍦 → Shopping → Lakeside relaxation → Photos</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item transport">
-                    <div class="time">⏰ 17:30</div>
-                    <div class="item-title">🚌 Bus C10: Menaggio → Colonno</div>
-                    <div class="item-description">
-                        <p><strong>Duration:</strong> 15 minutes | <strong>Cost:</strong> €2.50</p>
-                    </div>
-                    <a href="https://www.google.com/maps/dir/Menaggio,+Como/Colonno,+Como" target="_blank" class="map-link">🚌 Return Route</a>
-                </div>
-
-                <div class="timeline-item meal">
-                    <div class="time">⏰ 19:00-21:00</div>
-                    <div class="item-title">🍕 Dinner & Rest</div>
-                    <div class="item-description">
-                        <p>Cook at Airbnb or dine in Sala Comacina. Rest for tomorrow's big day!</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- DAY 3 TAB -->
-            <div id="day3" class="tab-content">
-                <div class="day-header">
-                    <h2>Day 3 - Friday, April 18</h2>
-                    <p>Bellagio & Villa del Balbianello</p>
-                </div>
-
-                <div class="info-box important">
-                    <h3>⚠️ CRITICAL: Villa del Balbianello Booking</h3>
-                    <p><strong>MUST BOOK NOW!</strong> fondoambiente.it</p>
-                    <ul>
-                        <li><strong>Date:</strong> Friday, April 18, 2026</li>
-                        <li><strong>Time:</strong> 2:00-3:00 PM (14:00-15:00) entrance slot</li>
-                        <li><strong>Cost:</strong> €20-25 per person</li>
-                        <li><strong>Why afternoon:</strong> Perfect lighting for photos!</li>
-                        <li><strong>WARNING:</strong> Sells out weeks in advance - book TODAY!</li>
-                    </ul>
-                </div>
-
-                <div class="timeline-item activity">
-                    <div class="time">⏰ 8:00-8:45</div>
-                    <div class="item-title">☕ Breakfast & Ferry Prep</div>
-                    <div class="item-description">
-                        <p>Breakfast, pack day bag, walk to Colonno/Sala Comacina ferry stop</p>
-                        <p><strong>Buy circular ferry ticket today:</strong> €15-20 (unlimited stops)</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item transport">
-                    <div class="time">⏰ 9:00</div>
-                    <div class="item-title">⛴️ Ferry to Bellagio</div>
-                    <div class="item-description">
-                        <p><strong>Route:</strong> Colonno/Sala Comacina → Bellagio OR Lenno → Bellagio</p>
-                        <p><strong>Duration:</strong> 25-35 minutes | Spectacular approach to Bellagio!</p>
-                    </div>
-                    <a href="https://www.google.com/maps/dir/Colonno,+Como/Bellagio,+Como" target="_blank" class="map-link">⛴️ To Bellagio</a>
-                </div>
-
-                <div class="timeline-item activity">
-                    <div class="time">⏰ 9:30-13:00</div>
-                    <div class="item-title">💎 Explore Bellagio - "Pearl of the Lake"</div>
-                    <div class="item-description">
-                        <p>Most famous village on Lake Como!</p>
-
-                        <div class="landmark-box">
-                            <strong>🏰 Historic Center</strong>
-                            <br>Elegant cobblestone streets, luxury shops, art galleries
-                            <br>Via Garibaldi & Via Serbelloni shopping streets
-                            <br>Steep staircases (salita) between levels
-                        </div>
-
-                        <div class="landmark-box">
-                            <strong>🌺 Villa Melzi d'Eril Gardens</strong>
-                            <br><strong>Cost:</strong> €7 | <strong>Open:</strong> 9:30-18:00
-                            <br>Neoclassical villa, lakeside gardens, Japanese garden, sculptures
-                            <br><strong>Time needed:</strong> 45-60 minutes
-                        </div>
-
-                        <div class="landmark-box">
-                            <strong>📍 Punta Spartivento</strong> ⭐ MUST SEE!
-                            <br>"Point where wind divides" - tip of peninsula
-                            <br>Lake splits into Como & Lecco branches
-                            <br><em>Best panoramic views of the lake!</em>
-                        </div>
-
-                        <div class="landmark-box">
-                            <strong>🌊 Waterfront Promenade</strong>
-                            <br>Iconic Lake Como views, outdoor cafés, ferry terminal
-                        </div>
-                    </div>
-                    <a href="https://www.google.com/maps/place/Bellagio,+Como,+Italy" target="_blank" class="map-link">💎 Bellagio</a>
-                    <a href="https://www.google.com/maps/place/Villa+Melzi+d'Eril,+Bellagio" target="_blank" class="map-link">🌺 Villa Melzi</a>
-                    <a href="https://www.google.com/maps/place/Punta+Spartivento,+Bellagio" target="_blank" class="map-link">📍 Punta Spartivento</a>
-                </div>
-
-                <div class="timeline-item meal">
-                    <div class="time">⏰ 12:00-13:00</div>
-                    <div class="item-title">🍽️ Lunch in Bellagio</div>
-                    <div class="item-description">
-                        <div class="restaurant-box">
-                            <span class="restaurant-name">🍝 Osteria Da Luca</span>
-                            <span class="badge price">€€-€€€</span>
-                            <span class="badge">Top Rated</span>
-                            <br>Italian, Mediterranean | "Can't wait to be here again!"
-                            <br><em>RESERVE AHEAD!</em>
-                        </div>
-
-                        <div class="restaurant-box">
-                            <span class="restaurant-name">🍕 La Bellagina</span>
-                            <span class="badge price">€</span>
-                            <span class="badge">Budget + View</span>
-                            <br>Simple pizzeria, amazing lake views, great terrace
-                        </div>
-
-                        <div class="restaurant-box">
-                            <span class="restaurant-name">⭐ Ristorante Salice Blu</span>
-                            <span class="badge price">€€€€</span>
-                            <span class="badge">Upscale</span>
-                            <br>Seafood & Italian | "Best risotto in Italy!" reviews
-                            <br>Splurge option - famous for truffles & blue cheese risotto
-                        </div>
-                    </div>
-                    <a href="https://www.google.com/maps/search/restaurants+Bellagio+Lake+Como" target="_blank" class="map-link restaurant">🍽️ Bellagio Restaurants</a>
-                </div>
-
-                <div class="timeline-item transport">
-                    <div class="time">⏰ 13:15</div>
-                    <div class="item-title">⛴️ Ferry: Bellagio → Lenno</div>
-                    <div class="item-description">
-                        <p><strong>Duration:</strong> 25 minutes | Covered by circular ticket</p>
-                        <p>Heading back to western shore for Villa del Balbianello</p>
-                    </div>
-                    <a href="https://www.google.com/maps/dir/Bellagio+Ferry+Terminal/Lenno+Ferry+Terminal" target="_blank" class="map-link">⛴️ Ferry Route</a>
-                </div>
-
-                <div class="timeline-item activity">
-                    <div class="time">⏰ 13:45-14:00</div>
-                    <div class="item-title">🚶 Walk to Villa del Balbianello</div>
-                    <div class="item-description">
-                        <p><strong>From Lenno pier:</strong> 15-minute scenic lakeside walk</p>
-                        <p>Follow signs "Villa del Balbianello"</p>
-                    </div>
-                    <a href="https://www.google.com/maps/dir/Lenno+Ferry+Terminal/Villa+del+Balbianello" target="_blank" class="map-link">🚶 Walk Route</a>
-                </div>
-
-                <div class="timeline-item activity">
-                    <div class="time">⏰ 14:00-16:30</div>
-                    <div class="item-title">🏛️ Villa del Balbianello ⭐ HIGHLIGHT!</div>
-                    <div class="item-description">
-                        <p><strong>Most spectacular villa on Lake Como!</strong></p>
-
-                        <div class="landmark-box">
-                            <strong>🎬 Famous Filming Locations:</strong>
-                            <br>• Star Wars Episode II (Padmé & Anakin's wedding)
-                            <br>• James Bond: Casino Royale (recovery scene)
-                        </div>
-
-                        <p><strong>What to See:</strong></p>
-                        <ul>
-                            <li><strong>Terraced Gardens:</strong> Multi-level gardens on peninsula</li>
-                            <li><strong>18th-Century Villa:</strong> Cardinal Durini's former residence, explorer Guido Monzino's collection</li>
-                            <li><strong>Loggia:</strong> Iconic columned terrace, 360° lake views</li>
-                            <li><strong>Peninsula Location:</strong> Water on three sides - stunning!</li>
-                            <li><strong>Art Collections:</strong> Explorer artifacts, paintings, period furniture</li>
-                        </ul>
-
-                        <p><strong>Photography Tips:</strong></p>
-                        <ul>
-                            <li>Afternoon light is PERFECT (why we chose 2 PM!)</li>
-                            <li>Loggia with lake backdrop - iconic Star Wars shot</li>
-                            <li>Gardens descending to water</li>
-                            <li>Villa exterior from multiple angles</li>
-                        </ul>
-
-                        <p><em>Take your time - crown jewel of your trip! 👑</em></p>
-                    </div>
-                    <a href="https://www.google.com/maps/place/Villa+del+Balbianello" target="_blank" class="map-link">🏛️ Villa del Balbianello</a>
-                </div>
-
-                <div class="timeline-item activity">
-                    <div class="time">⏰ 16:30-18:00 (Optional)</div>
-                    <div class="item-title">🌺 Optional: Villa Carlotta</div>
-                    <div class="item-description">
-                        <p>10-minute walk from Villa del Balbianello</p>
-
-                        <div class="landmark-box">
-                            <strong>Villa Carlotta</strong>
-                            <br>Famous botanical gardens (azaleas, rhododendrons - peak bloom April!)
-                            <br>Neoclassical villa, art museum (Canova sculptures)
-                            <br><strong>Cost:</strong> €10 | <strong>Open until:</strong> 18:30 (last entry 18:00)
-                        </div>
-
-                        <p><strong>Alternatives if tired:</strong> Relax in Lenno café, walk Greenway back to Colonno</p>
-                    </div>
-                    <a href="https://www.google.com/maps/place/Villa+Carlotta" target="_blank" class="map-link">🌺 Villa Carlotta</a>
-                </div>
-
-                <div class="timeline-item transport">
-                    <div class="time">⏰ 18:00-18:30</div>
-                    <div class="item-title">🚌 Return to Colonno</div>
-                    <div class="item-description">
-                        <p><strong>Option 1:</strong> Bus C10 from Lenno → Colonno (5 min, €2)</p>
-                        <p><strong>Option 2:</strong> Walk via Greenway (30-40 min evening walk)</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item meal">
-                    <div class="time">⏰ 19:30-21:30</div>
-                    <div class="item-title">🍷 FAREWELL DINNER - Special!</div>
-                    <div class="item-description">
-                        <p><strong>Your last night - make it memorable!</strong></p>
-
-                        <div class="restaurant-box">
-                            <span class="restaurant-name">⭐ Ristorante Giglio (Lenno)</span>
-                            <span class="badge price">€€-€€€</span>
-                            <span class="badge">Top Choice</span>
-                            <br>Italian, Mediterranean, Lombard | "Pasta was excellent"
-                            <br>5 min from Colonno | Local favorite
-                            <br><em>🚨 RESERVE FOR FRIDAY NIGHT!</em>
-                        </div>
-
-                        <div class="restaurant-box">
-                            <span class="restaurant-name">🐟 Il Grifo Lago di Como</span>
-                            <span class="badge price">€€-€€€</span>
-                            <br>Seafood specialties, Mediterranean, "Excellent value!"
-                        </div>
-                    </div>
-                    <a href="https://www.google.com/maps/search/Ristorante+Giglio+Lenno" target="_blank" class="map-link restaurant">⭐ Ristorante Giglio</a>
-                </div>
-
-                <div class="info-box tip">
-                    <h3>📸 Today's Must-Have Photos</h3>
-                    <ul>
-                        <li>Villa del Balbianello loggia (Star Wars spot!)</li>
-                        <li>Terraced gardens with lake</li>
-                        <li>Bellagio waterfront promenade</li>
-                        <li>Punta Spartivento - lake split</li>
-                        <li>Villa Melzi gardens</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- DAY 4 TAB -->
-            <div id="day4" class="tab-content">
-                <div class="day-header">
-                    <h2>Day 4 - Saturday, April 19</h2>
-                    <p>Departure Day</p>
-                </div>
-
-                <div class="info-box important">
-                    <h3>⏰ Early Morning Departure</h3>
-                    <p><strong>Target:</strong> Arrive Como by 8:00 AM</p>
-                    <p><strong>Bus:</strong> 7:00 AM from Colonno → Como (50 min)</p>
-                </div>
-
-                <div class="timeline-item activity">
-                    <div class="time">⏰ 6:00-6:30 AM</div>
-                    <div class="item-title">☕ Quick Breakfast & Pack</div>
-                    <div class="item-description">
-                        <p>Light breakfast, final packing, check room</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item transport">
-                    <div class="time">⏰ 6:30 AM</div>
-                    <div class="item-title">🎒 Check-out</div>
-                    <div class="item-description">
-                        <p>Check out, ensure all belongings, walk to bus stop</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item transport">
-                    <div class="time">⏰ 7:00 AM</div>
-                    <div class="item-title">🚌 Bus C10: Colonno → Como</div>
-                    <div class="item-description">
-                        <p><strong>Route:</strong> Colonno → Argegno → Como</p>
-                        <p><strong>Duration:</strong> 50 minutes</p>
-                        <p><strong>Arrival:</strong> 7:50 AM in Como</p>
-                        <p><strong>Last chance:</strong> Enjoy final lake views!</p>
-                    </div>
-                    <a href="https://www.google.com/maps/dir/Colonno,+Como,+Italy/Como,+Italy" target="_blank" class="map-link">🚌 Colonno → Como</a>
-                </div>
-
-                <div class="timeline-item activity">
-                    <div class="time">⏰ 7:50 AM</div>
-                    <div class="item-title">🚂 Arrive Como - Continue Journey</div>
-                    <div class="item-description">
-                        <p>Arrive Como lakefront or San Giovanni station</p>
-                        <p><strong>Connections:</strong></p>
-                        <ul>
-                            <li>Como → Milan: Trains every 30 min (1 hour)</li>
-                            <li>Como → Swiss cities: Lugano, Zurich</li>
-                            <li>Como → Other Italian destinations</li>
-                        </ul>
-                    </div>
-                    <a href="https://www.google.com/maps/place/Como+San+Giovanni+Railway+Station" target="_blank" class="map-link">🚂 Como Station</a>
-                </div>
-
-                <div class="timeline-item activity">
-                    <div class="time">⏰ 8:00 AM</div>
-                    <div class="item-title">👋 Arrivederci, Lake Como!</div>
-                    <div class="item-description">
-                        <p>End of your wonderful Lake Como adventure! 🇮🇹</p>
-                        <p><em>You experienced: Como, Greenway walk, Colonno, Lenno, Menaggio, Bellagio, Villa del Balbianello!</em></p>
-                    </div>
-                </div>
-
-                <div class="info-box tip">
-                    <h3>✅ Pre-Departure Checklist</h3>
-                    <ul>
-                        <li>Passport/ID</li>
-                        <li>Phone, charger, adapters</li>
-                        <li>Wallet, cards, cash</li>
-                        <li>Train/bus tickets for next destination</li>
-                        <li>Camera with all photos!</li>
-                        <li>Souvenirs</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- RESTAURANTS TAB -->
-            <div id="restaurants" class="tab-content">
-                <div class="day-header">
-                    <h2>Restaurant Guide</h2>
-                    <p>All dining recommendations with details</p>
-                </div>
-
-                <div class="info-box">
-                    <h3>🍴 Colonno & Nearby</h3>
-
-                    <div class="restaurant-box">
-                        <span class="restaurant-name">🏔️ Rifugio Alpe di Colonno</span>
-                        <span class="badge price">€€</span>
-                        <br><strong>Cuisine:</strong> Lombard mountain food
-                        <br><strong>Specialty:</strong> Pizzoccheri (buckwheat pasta)
-                        <br><strong>Location:</strong> Via ai Monti (uphill, taxi recommended)
-                        <br><strong>Hours:</strong> 8:00-21:00 | Cash only
-                    </div>
-
-                    <div class="restaurant-box">
-                        <span class="restaurant-name">🍴 Lido di Sala Comacina</span>
-                        <span class="badge price">€€</span>
-                        <br><strong>Location:</strong> Sala Comacina (5 min walk)
-                        <br><strong>Good for:</strong> Casual dinner, lake views
-                    </div>
-                </div>
-
-                <div class="info-box">
-                    <h3>🍴 Lenno Restaurants</h3>
-
-                    <div class="restaurant-box">
-                        <span class="restaurant-name">⭐ Ristorante Giglio</span>
-                        <span class="badge price">€€-€€€</span>
-                        <span class="badge">Top Rated</span>
-                        <br><strong>Cuisine:</strong> Italian, Mediterranean, Lombard
-                        <br><strong>Reviews:</strong> "Excellent pasta"
-                        <br><strong>Good for:</strong> Farewell dinner (Friday night)
-                        <br><em>Reserve ahead for Friday/Saturday!</em>
-                    </div>
-
-                    <div class="restaurant-box">
-                        <span class="restaurant-name">🐟 Il Grifo Lago di Como</span>
-                        <span class="badge price">€€-€€€</span>
-                        <br><strong>Cuisine:</strong> Seafood, Mediterranean
-                        <br><strong>Reviews:</strong> "Excellent value, good fish"
-                    </div>
-
-                    <div class="restaurant-box">
-                        <span class="restaurant-name">🍝 Trattoria Santo Stefano</span>
-                        <span class="badge price">€€-€€€</span>
-                        <br><strong>Cuisine:</strong> Italian, European, Lombard
-                    </div>
-                </div>
-
-                <div class="info-box">
-                    <h3>🍴 Menaggio Restaurants</h3>
-
-                    <div class="restaurant-box">
-                        <span class="restaurant-name">🍣 Ni Sushi</span>
-                        <span class="badge price">€€-€€€</span>
-                        <span class="badge">Japanese</span>
-                        <br><strong>Rating:</strong> 4.6★ (77 reviews)
-                        <br><strong>Reviews:</strong> "Wonderful and authentic"
-                        <br><strong>Cuisine:</strong> Japanese, Sushi, Seafood
-                        <br><em>Only Asian restaurant in Lake Como villages!</em>
-                    </div>
-
-                    <div class="restaurant-box">
-                        <span class="restaurant-name">⭐ Osteria il Pozzo</span>
-                        <span class="badge price">€€-€€€</span>
-                        <br><strong>Reviews:</strong> "Excellent food & service!"
-                        <br><em>Very popular - reserve ahead!</em>
-                    </div>
-
-                    <div class="restaurant-box">
-                        <span class="restaurant-name">🍕 La Trattoria Costantin</span>
-                        <span class="badge price">€€</span>
-                        <br><strong>Reviews:</strong> "Amazing pizzas!" "Fast service"
-                        <br><strong>Good for:</strong> Quick lunch, families
-                    </div>
-
-                    <div class="restaurant-box">
-                        <span class="restaurant-name">🌮 Chez Mario</span>
-                        <span class="badge price">€€-€€€</span>
-                        <span class="badge">Lake View</span>
-                        <br><strong>Reviews:</strong> "What a view!" "Good wine list"
-                    </div>
-                </div>
-
-                <div class="info-box">
-                    <h3>🍴 Bellagio Restaurants</h3>
-
-                    <div class="restaurant-box">
-                        <span class="restaurant-name">⭐ Ristorante Salice Blu</span>
-                        <span class="badge price">€€€€</span>
-                        <span class="badge">Upscale</span>
-                        <br><strong>Specialty:</strong> Tagliatelle with truffles, blue cheese risotto
-                        <br><strong>Reviews:</strong> "Best risotto in Italy!"
-                        <br><em>Splurge option for special occasion</em>
-                    </div>
-
-                    <div class="restaurant-box">
-                        <span class="restaurant-name">🍝 Osteria Da Luca</span>
-                        <span class="badge price">€€-€€€</span>
-                        <br><strong>Reviews:</strong> "Can't wait to be here again!"
-                        <br><em>RESERVE AHEAD!</em>
-                    </div>
-
-                    <div class="restaurant-box">
-                        <span class="restaurant-name">🍕 La Bellagina</span>
-                        <span class="badge price">€</span>
-                        <span class="badge">Budget + View</span>
-                        <br><strong>Reviews:</strong> "Simple pizzeria with amazing views"
-                        <br><strong>Good for:</strong> Quick lunch, great terrace
-                    </div>
-                </div>
-
-                <div class="info-box tip">
-                    <h3>💡 Dining Tips</h3>
-                    <ul>
-                        <li><strong>Lunch:</strong> 12:00-14:30 (kitchens close 15:00)</li>
-                        <li><strong>Siesta:</strong> 15:00-19:00 (most places closed)</li>
-                        <li><strong>Dinner:</strong> 19:00-22:00</li>
-                        <li><strong>Reserve:</strong> Friday/Saturday nights & top-rated restaurants</li>
-                        <li><strong>Cash:</strong> Small restaurants often cash-only</li>
-                        <li><strong>Coperto:</strong> €1-3 table charge is standard</li>
-                        <li><strong>Budget:</strong> € = <€15, €€ = €15-30, €€€ = €30-50, €€€€ = €50+</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- GROCERY TAB -->
-            <div id="grocery" class="tab-content">
-                <div class="day-header">
-                    <h2>Grocery Stores</h2>
-                    <p>From nearest to farthest from Colonno</p>
-                </div>
-
-                <div class="info-box important">
-                    <h3>🛒 ESSENTIAL FOR AIRBNB STAY!</h3>
-                    <p>Colonno is a small village with no grocery stores. Shop in Argegno (closest) or larger towns.</p>
-                </div>
-
-                <div class="store-box">
-                    <span class="store-name">1. 🛒 Bazar Argegno</span>
-                    <span class="badge distance">1 km</span>
-                    <span class="badge">5-10 min walk</span>
-                    <br><strong>Address:</strong> Via Cacciatori delle Alpi 53, Argegno
-                    <br><strong>Type:</strong> Minimarket
-                    <br><strong>Hours:</strong>
-                    <br>• Mon-Fri: 8:30-12:00, 16:00-18:00
-                    <br>• Saturday: 8:30-12:00, 16:00-19:00
-                    <br>• Sunday: 8:30-12:00
-                    <br><strong>Sells:</strong> Basics, groceries, snacks, drinks, bus tickets
-                    <br><strong>Payment:</strong> May not accept cards - bring cash!
-                    <br><em>⭐ CLOSEST TO COLONNO! Walk or 1 bus stop.</em>
-                    <a href="https://www.google.com/maps/search/Bazar+minimarket+Argegno+Via+Cacciatori+delle+Alpi" target="_blank" class="map-link store">📍 View on Map</a>
-                </div>
-
-                <div class="store-box">
-                    <span class="store-name">2. 🛒 Alimentari Rosati Santina</span>
-                    <span class="badge distance">1 km</span>
-                    <br><strong>Address:</strong> Via Cacciatori delle Alpi 20, Argegno
-                    <br><strong>Type:</strong> Minimarket
-                    <br><strong>Hours:</strong> Mon-Sat 8:00-12:30, 15:00-19:00
-                    <br><strong>Sells:</strong> Fresh produce, groceries, local products
-                    <br><em>Alternative to Bazar, similar distance</em>
-                    <a href="https://www.google.com/maps/search/Alimentari+Rosati+Argegno" target="_blank" class="map-link store">📍 View on Map</a>
-                </div>
-
-                <div class="store-box">
-                    <span class="store-name">3. 🛒 Lenno Minimarkets</span>
-                    <span class="badge distance">3.5 km</span>
-                    <span class="badge">30 min walk or 5 min bus</span>
-                    <br><strong>Location:</strong> Lenno village center
-                    <br><strong>Type:</strong> Multiple small shops
-                    <br><strong>Hours:</strong> Typically 8:00-12:30, 16:00-19:30
-                    <br><strong>Sells:</strong> Better selection than Argegno
-                    <br><em>Good option after Greenway walk on Day 2</em>
-                    <a href="https://www.google.com/maps/search/minimarket+grocery+Lenno+Lake+Como" target="_blank" class="map-link store">📍 Search Lenno Stores</a>
-                </div>
-
-                <div class="store-box">
-                    <span class="store-name">4. 🛒 Menaggio Supermarkets</span>
-                    <span class="badge distance">8 km</span>
-                    <span class="badge">15 min bus</span>
-                    <br><strong>Location:</strong> Menaggio town center
-                    <br><strong>Type:</strong> Larger supermarkets
-                    <br><strong>Hours:</strong> 8:00-20:00 (some until 21:00)
-                    <br><strong>Sells:</strong> Full selection, better prices
-                    <br><em>Best option for big shopping on Day 2</em>
-                    <a href="https://www.google.com/maps/search/supermarket+Menaggio" target="_blank" class="map-link store">📍 Menaggio Supermarkets</a>
-                </div>
-
-                <div class="store-box">
-                    <span class="store-name">5. 🛒 Como Supermarkets</span>
-                    <span class="badge distance">15 km</span>
-                    <br><strong>Location:</strong> Como city
-                    <br><strong>Chains:</strong> Esselunga, Conad, Carrefour
-                    <br><strong>Hours:</strong> 8:00-21:00
-                    <br><strong>Sells:</strong> Full selection, best prices
-                    <br><em>For departure/return day if needed</em>
-                    <a href="https://www.google.com/maps/search/supermarket+Como+Italy" target="_blank" class="map-link store">📍 Como Supermarkets</a>
-                </div>
-
-                <div class="info-box">
-                    <h3>🛍️ What to Buy for Airbnb</h3>
-
-                    <p><strong>Breakfast Essentials:</strong></p>
-                    <ul>
-                        <li>Bread (pane) or croissants (cornetti)</li>
-                        <li>Butter (burro), jam (marmellata) or Nutella</li>
-                        <li>Milk (latte), coffee (caffè) or tea (tè)</li>
-                        <li>Orange juice (succo d'arancia)</li>
-                        <li>Yogurt, cereal, or biscotti</li>
-                    </ul>
-
-                    <p><strong>Lunch/Dinner:</strong></p>
-                    <ul>
-                        <li>Cheese (formaggio), salami/prosciutto</li>
-                        <li>Fresh vegetables, salad</li>
-                        <li>Pasta & sauce (if cooking)</li>
-                        <li>Fruit (frutta)</li>
-                        <li>Crackers, chips, chocolate</li>
-                    </ul>
-
-                    <p><strong>Beverages:</strong></p>
-                    <ul>
-                        <li>Water bottles (acqua) - 1-2L for Greenway!</li>
-                        <li>Wine (vino), beer (birra) if desired</li>
-                    </ul>
-
-                    <p><strong>Other:</strong></p>
-                    <ul>
-                        <li>Paper towels, dish soap (if needed)</li>
-                        <li>Trash bags</li>
-                    </ul>
-                </div>
-
-                <div class="info-box tip">
-                    <h3>💡 Grocery Shopping Tips</h3>
-                    <ul>
-                        <li><strong>Bring reusable bags!</strong> Plastic bags cost €0.10-0.20</li>
-                        <li><strong>Cash preferred:</strong> Small shops may not accept cards</li>
-                        <li><strong>Shop Day 1:</strong> After Airbnb check-in (17:00-18:00)</li>
-                        <li><strong>Italian siesta:</strong> Most close 12:30-15:00/16:00</li>
-                        <li><strong>Sunday limited:</strong> Only morning hours, some closed</li>
-                        <li><strong>Tap water safe:</strong> Refill bottles, no need to buy extra</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- PRACTICAL TAB -->
-            <div id="practical" class="tab-content">
-                <div class="day-header">
-                    <h2>Practical Information</h2>
-                    <p>Transport, budget, tips & emergency contacts</p>
-                </div>
-
-                <div class="info-box">
-                    <h3>🚌 Bus C10 Complete Details</h3>
-                    <ul>
-                        <li><strong>Route:</strong> Como ↔ Cernobbio ↔ Moltrasio ↔ Laglio ↔ Argegno ↔ Colonno ↔ Lenno ↔ Menaggio</li>
-                        <li><strong>Operator:</strong> ASF Autolinee (asfautolinee.it)</li>
-                        <li><strong>Frequency:</strong> Every 1-2 hours</li>
-                        <li><strong>First bus:</strong> ~5:20 AM from Como</li>
-                        <li><strong>Last bus:</strong> ~23:15 from Como (arrives Colonno 23:32)</li>
-                        <li><strong>Sunday:</strong> Reduced service</li>
-                        <li><strong>Cost:</strong> €2-4 depending on distance</li>
-                        <li><strong>Payment:</strong> Cash on board or tabacchi/news stand</li>
-                        <li><strong>MUST VALIDATE:</strong> Yellow machine when boarding (€50+ fine!)</li>
-                    </ul>
-                </div>
-
-                <div class="info-box">
-                    <h3>⛴️ Ferry Complete Details</h3>
-                    <ul>
-                        <li><strong>Operator:</strong> Navigazione Laghi (navigazionelaghi.it)</li>
-                        <li><strong>Season:</strong> Summer schedule April 1 - October (your trip!)</li>
-                        <li><strong>Ferry Types:</strong></li>
-                        <ul style="margin-left: 20px;">
-                            <li>Battello (regular) - Slow, scenic, all stops</li>
-                            <li>Aliscafo (hydrofoil) - Fast, fewer stops</li>
-                            <li>Car ferry - Cross-lake routes</li>
-                        </ul>
-                        <li><strong>Tickets:</strong></li>
-                        <ul style="margin-left: 20px;">
-                            <li>Single: €4-8</li>
-                            <li>Circular: €15-20 (unlimited stops, return to start) - GET THIS DAY 3!</li>
-                            <li>Day pass: €25-30</li>
-                        </ul>
-                        <li><strong>Last ferries:</strong> ~22:00-23:00 depending on route</li>
-                        <li><strong>Purchase:</strong> Piers (windows/machines) or on board</li>
-                    </ul>
-                </div>
-
-                <div class="info-box">
-                    <h3>💶 Budget Estimate (Excluding Accommodation)</h3>
-                    <ul>
-                        <li><strong>Transport:</strong> €40-55
-                            <ul style="margin-left: 20px;">
-                                <li>Buses: €15-20</li>
-                                <li>Ferries: €25-35</li>
-                            </ul>
-                        </li>
-                        <li><strong>Luggage Storage:</strong> €5-7 (Day 1 Lock and Go)</li>
-                        <li><strong>Attractions:</strong> €35-50
-                            <ul style="margin-left: 20px;">
-                                <li>Villa del Balbianello: €20-25</li>
-                                <li>Villa Melzi: €7</li>
-                                <li>Villa Carlotta (optional): €10</li>
-                            </ul>
-                        </li>
-                        <li><strong>Meals:</strong> €90-180
-                            <ul style="margin-left: 20px;">
-                                <li>Budget: €30/day</li>
-                                <li>Moderate: €50/day</li>
-                                <li>Comfortable: €60/day</li>
-                            </ul>
-                        </li>
-                        <li><strong>Groceries:</strong> €30-50 (3 days)</li>
-                        <li><strong>Miscellaneous:</strong> €20-40 (coffee, gelato, souvenirs)</li>
-                        <li><strong>TOTAL:</strong> €220-382</li>
-                    </ul>
-                </div>
-
-                <div class="info-box important">
-                    <h3>⚠️ CRITICAL WARNINGS</h3>
-                    <ul>
-                        <li><strong>1. Luggage Storage:</strong> Como station NO lockers - use Lock and Go (€5-7/day)</li>
-                        <li><strong>2. Airbnb Check-in:</strong> After 16:00 - you arrive 15:00, may wait</li>
-                        <li><strong>3. Cash Essential:</strong> Withdraw €100-150 in Como - villages NO ATMs</li>
-                        <li><strong>4. Bus Validation:</strong> MUST validate ticket in yellow machine (€50+ fine!)</li>
-                        <li><strong>5. Villa del Balbianello:</strong> Book NOW - sells out weeks ahead!</li>
-                        <li><strong>6. Restaurant Siesta:</strong> Most close 15:00-19:00</li>
-                        <li><strong>7. Last Transport:</strong> Bus 23:15, Ferry 23:00</li>
-                        <li><strong>8. Greenway Remote:</strong> Bring water, snacks, charged phone</li>
-                        <li><strong>9. Bellagio Stairs:</strong> Steep - wear comfortable shoes</li>
-                        <li><strong>10. Ferry Circular Ticket:</strong> Buy Day 3 (€15-20) - saves money!</li>
-                    </ul>
-                </div>
-
-                <div class="info-box">
-                    <h3>🌤️ Weather & Packing</h3>
-                    <ul>
-                        <li><strong>Temperature:</strong> 15-20°C (59-68°F)</li>
-                        <li><strong>Conditions:</strong> Pleasant spring, some rain possible</li>
-                        <li><strong>Pack:</strong>
-                            <ul style="margin-left: 20px;">
-                                <li>Comfortable walking shoes (Greenway!)</li>
-                                <li>Light jacket or sweater</li>
-                                <li>Sunglasses & sunscreen</li>
-                                <li>Rain jacket or umbrella</li>
-                                <li>Camera, power bank</li>
-                                <li>Reusable water bottle (1L)</li>
-                                <li>European plug adapter (Type C/L)</li>
-                            </ul>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="info-box">
-                    <h3>📱 Essential Apps & Websites</h3>
-                    <ul>
-                        <li><strong>Navigation:</strong> Google Maps (download offline!)</li>
-                        <li><strong>Ferries:</strong> navigazionelaghi.it</li>
-                        <li><strong>Buses:</strong> asfautolinee.it</li>
-                        <li><strong>Villa:</strong> fondoambiente.it (Villa del Balbianello)</li>
-                        <li><strong>Luggage:</strong> lockandgo.it/en</li>
-                        <li><strong>Translation:</strong> Google Translate (download Italian offline)</li>
-                    </ul>
-                </div>
-
-                <div class="info-box important">
-                    <h3>📞 Emergency Contacts</h3>
-                    <ul>
-                        <li><strong>Universal Emergency:</strong> 112 (EU-wide)</li>
-                        <li><strong>Police:</strong> 113</li>
-                        <li><strong>Medical:</strong> 118</li>
-                        <li><strong>Fire:</strong> 115</li>
-                        <li><strong>Como Hospital:</strong> +39 031 585 1</li>
-                    </ul>
-                </div>
-
-                <div class="info-box tip">
-                    <h3>💡 Pro Tips</h3>
-                    <ul>
-                        <li>Download offline maps before trip</li>
-                        <li>Carry €100-150 cash at all times</li>
-                        <li>Ferry > bus for views</li>
-                        <li>Start Greenway 8:30 AM (best light)</li>
-                        <li>Villa del Balbianello afternoon = perfect photos</li>
-                        <li>Try lake fish, risotto, pizzoccheri</li>
-                        <li>Gelato time: 3-4 PM</li>
-                        <li>Coperto €1-3 is standard, not a scam</li>
-                        <li>Tap water safe to drink</li>
-                        <li>Tipping: Round up or 5-10% for good service</li>
-                    </ul>
-                </div>
-
-                <div class="info-box">
-                    <h3>🗣️ Useful Italian Phrases</h3>
-                    <ul>
-                        <li><strong>Buongiorno</strong> - Good morning/day</li>
-                        <li><strong>Buonasera</strong> - Good evening</li>
-                        <li><strong>Per favore</strong> - Please</li>
-                        <li><strong>Grazie</strong> - Thank you</li>
-                        <li><strong>Scusi</strong> - Excuse me</li>
-                        <li><strong>Quanto costa?</strong> - How much?</li>
-                        <li><strong>Il conto, per favore</strong> - The bill, please</li>
-                        <li><strong>Dov'è il bagno?</strong> - Where's the bathroom?</li>
-                        <li><strong>Parla inglese?</strong> - Do you speak English?</li>
-                    </ul>
-                </div>
-            </div>
-
+      </div>
+      <div class="checklist-row">
+        <div class="checklist-item done">✅ Villa del Balbianello booked (Fri 14:00)</div>
+        <div class="checklist-item done">✅ Farewell dinner reserved in Lenno</div>
+        <div class="checklist-item todo">⏳ Download offline maps</div>
+        <div class="checklist-item todo">⏳ Book Lock & Go luggage</div>
+      </div>
+
+      <!-- Tabs -->
+      <nav class="tabs-bar" role="tablist">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-panel="overview" onclick="switchTab(event,'overview')">
+          <span class="tab-icon">🧭</span> Overview
+        </button>
+        <button class="tab-btn" role="tab" data-panel="day1" onclick="switchTab(event,'day1')">
+          <span class="tab-icon">🚉</span> Day 1
+        </button>
+        <button class="tab-btn" role="tab" data-panel="day2" onclick="switchTab(event,'day2')">
+          <span class="tab-icon">⛴️</span> Day 2
+        </button>
+        <button class="tab-btn" role="tab" data-panel="day3" onclick="switchTab(event,'day3')">
+          <span class="tab-icon">🏛️</span> Day 3
+        </button>
+        <button class="tab-btn" role="tab" data-panel="day4" onclick="switchTab(event,'day4')">
+          <span class="tab-icon">🚆</span> Day 4
+        </button>
+        <button class="tab-btn" role="tab" data-panel="food" onclick="switchTab(event,'food')">
+          <span class="tab-icon">🍽️</span> Food & Info
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ═══════════════════ PAGE BODY ═══════════════════ -->
+  <main class="page-body">
+
+    <!-- ╔══════════════ OVERVIEW ══════════════╗ -->
+    <div class="panel active" id="panel-overview">
+
+      <div class="day-banner banner-overview" data-emoji="🧭">
+        <div class="day-banner-kicker">Trip Summary</div>
+        <div class="day-banner-title">Your Lake Como Playbook</div>
+        <div class="day-banner-sub">Everything you need before you leave, in one glance.</div>
+      </div>
+
+      <!-- Stats row -->
+      <div class="grid-3 mb-12">
+        <div class="stat-card">
+          <div class="stat-num text-indigo">4</div>
+          <div class="stat-label">Days / 3 Nights</div>
         </div>
+        <div class="stat-card">
+          <div class="stat-num text-orange">6</div>
+          <div class="stat-label">Villages to visit</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num text-green">3.5</div>
+          <div class="stat-label">km Greenway walk</div>
+        </div>
+      </div>
+
+      <!-- Day at a glance table -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon bg-indigo">🗓️</div>
+          <div>
+            <div class="card-title">Day-at-a-glance</div>
+            <div class="card-subtitle">Tap a day tab above for full detail</div>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Theme</th>
+              <th>Key Flow</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="chip chip-orange">Thu Apr 16</span></td>
+              <td>🚉 Arrival & Greenway</td>
+              <td>Como (Piazza Cavour → Lidl) → 11:10 C10 → Colonno 12:00 → check‑in → 13:00 Greenway → Lenno</td>
+            </tr>
+            <tr>
+              <td><span class="chip chip-sky">Fri Apr 17</span></td>
+              <td>⛴️ Menaggio & Varenna</td>
+              <td>Bus/ferry to Menaggio → lunch → Menaggio↔Varenna cross‑lake ferry → explore → back to Colonno</td>
+            </tr>
+            <tr>
+              <td><span class="chip chip-green">Sat Apr 18</span></td>
+              <td>🏛️ Bellagio & Balbianello</td>
+              <td>Ferry Bellagio → Villa Melzi → Punta Spartivento → Lenno → Villa del Balbianello 14:00 → farewell dinner</td>
+            </tr>
+            <tr>
+              <td><span class="chip chip-violet">Sun Apr 19</span></td>
+              <td>🚆 Departure</td>
+              <td>07:00 C10 Colonno → Como 07:50 → onward train (Milan / Zurich / other)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pre-trip checklist -->
+      <div class="section-label">🔖 Before you leave home</div>
+      <div class="grid-2">
+        <div class="alert alert-green">
+          <div class="alert-icon">✅</div>
+          <div><strong>Villa del Balbianello</strong> booked for Fri Apr 18 at 14:00–15:00. Cost ~€20–25 pp. <a href="https://www.fondoambiente.it/luoghi/villa-del-balbianello" target="_blank">fondoambiente.it</a></div>
+        </div>
+        <div class="alert alert-green">
+          <div class="alert-icon">✅</div>
+          <div><strong>Farewell dinner</strong> reserved in Lenno. Book for ~19:30–20:00 on Friday night.</div>
+        </div>
+        <div class="alert alert-amber">
+          <div class="alert-icon">⏳</div>
+          <div>Download <strong>offline Google Maps</strong> for Como, Colonno, Argegno, Lenno, Menaggio, Bellagio and Varenna before you leave Wi‑Fi.</div>
+        </div>
+        <div class="alert alert-amber">
+          <div class="alert-icon">⏳</div>
+          <div>Save <a href="https://www.asfautolinee.it" target="_blank">asfautolinee.it</a> (buses) and <a href="https://www.navigazionelaghi.it" target="_blank">navigazionelaghi.it</a> (ferries) — check live timetables on the day.</div>
+        </div>
+      </div>
+
+      <!-- Critical warnings -->
+      <div class="section-label">🚨 Critical things to know</div>
+      <div class="grid-2">
+        <div class="fact-card bg-orange" style="border:1px solid #fed7aa;">
+          <div class="fact-emoji">🎫</div>
+          <div class="fact-content">
+            <div class="fact-title text-orange">Validate every bus ticket</div>
+            <div class="fact-body">Yellow machine when boarding. Fine is €50+ if you don't. No exceptions.</div>
+          </div>
+        </div>
+        <div class="fact-card bg-amber" style="border:1px solid #fde68a;">
+          <div class="fact-emoji">💶</div>
+          <div class="fact-content">
+            <div class="fact-title text-amber">Withdraw €100–150 in Como</div>
+            <div class="fact-body">Villages along the western shore have limited or no ATMs. Get cash in Como on Day 1.</div>
+          </div>
+        </div>
+        <div class="fact-card bg-rose" style="border:1px solid #fecdd3;">
+          <div class="fact-emoji">🍴</div>
+          <div class="fact-content">
+            <div class="fact-title text-rose">Siesta is real: 15:00–19:00</div>
+            <div class="fact-body">Most restaurant kitchens fully close. Plan lunch before 14:30 and dinner after 19:00.</div>
+          </div>
+        </div>
+        <div class="fact-card bg-sky" style="border:1px solid #bae6fd;">
+          <div class="fact-emoji">⛴️</div>
+          <div class="fact-content">
+            <div class="fact-title text-sky">Check last ferry each day</div>
+            <div class="fact-body">Last ferries typically run 20:00–23:00. Always verify before heading out for the day.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Packing -->
+      <div class="section-label">🎒 Packing checklist</div>
+      <div class="card">
+        <div class="chips">
+          <span class="chip chip-orange">👟 Walking shoes</span>
+          <span class="chip chip-sky">🧥 Light jacket</span>
+          <span class="chip chip-green">🕶️ Sunglasses</span>
+          <span class="chip chip-violet">🧴 Sunscreen</span>
+          <span class="chip chip-amber">📸 Camera / phone</span>
+          <span class="chip chip-rose">🔋 Power bank</span>
+          <span class="chip chip-indigo">🔌 EU adapter (Type C/L)</span>
+          <span class="chip chip-gray">🛍️ Reusable bag</span>
+          <span class="chip chip-gray">💊 Basic meds</span>
+          <span class="chip chip-gray">💧 Reusable water bottle</span>
+        </div>
+      </div>
     </div>
 
-    <button class="print-btn" onclick="window.print()">🖨️ Print Guide</button>
+    <!-- ╔══════════════ DAY 1 ══════════════╗ -->
+    <div class="panel" id="panel-day1">
 
-    <script>
-        function showTab(tabName) {
-            // Hide all tab contents
-            var contents = document.getElementsByClassName('tab-content');
-            for (var i = 0; i < contents.length; i++) {
-                contents[i].classList.remove('active');
-            }
+      <div class="day-banner banner-d1" data-emoji="🚉">
+        <div class="day-banner-kicker">Day 1 — Thursday, April 16</div>
+        <div class="day-banner-title">Arrival, Como & Greenway</div>
+        <div class="day-banner-sub">Piazza Cavour → Lidl → 11:10 bus → Colonno check-in → 13:00 Greenway walk</div>
+      </div>
 
-            // Remove active from all buttons
-            var buttons = document.getElementsByClassName('tab-btn');
-            for (var i = 0; i < buttons.length; i++) {
-                buttons[i].classList.remove('active');
-            }
+      <!-- Timeline -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon bg-orange">⏱️</div>
+          <div>
+            <div class="card-title">Full Day Schedule</div>
+            <div class="card-subtitle">Step by step from arrival to evening</div>
+          </div>
+        </div>
 
-            // Show selected tab
-            document.getElementById(tabName).classList.add('active');
+        <div class="timeline mt-12">
+          <div class="tl-item">
+            <div class="tl-dot active-dot"></div>
+            <div class="tl-time text-orange">08:30</div>
+            <div class="tl-heading">Arrive Como San Giovanni 🚉</div>
+            <div class="tl-body">
+              Step off the train and into northern Italy. No luggage storage needed — you're heading straight to Colonno later.
+            </div>
+            <a class="map-link" href="https://maps.google.com/?q=Stazione+Como+San+Giovanni" target="_blank">📍 Open in Maps</a>
+            <div class="info-row mt-6">
+              <span class="info-pill">🚶 15 min walk downhill to Piazza Cavour</span>
+            </div>
+          </div>
 
-            // Mark button as active
-            event.target.classList.add('active');
-        }
-    </script>
+          <div class="tl-item">
+            <div class="tl-dot active-dot"></div>
+            <div class="tl-time text-orange">08:45 – 09:30</div>
+            <div class="tl-heading">☕ Piazza Cavour & Lakefront</div>
+            <div class="tl-body">
+              Como's beautiful main lakeside square. Grab a coffee at a café terrace, soak up the first lake views and the elegant Volta statue. Stroll along the <strong>Via Lungo Lario promenade</strong> (~1 km, totally flat) if you feel like stretching your legs.
+            </div>
+            <a class="map-link" href="https://maps.google.com/?q=Piazza+Cavour,+Como" target="_blank">📍 Piazza Cavour</a>
+            <a class="map-link" href="https://maps.google.com/?q=Lungolario+Trieste,+Como" target="_blank">📍 Lakefront Promenade</a>
+            <div class="chips mt-8">
+              <span class="chip chip-orange">~45 min</span>
+              <span class="chip chip-gray">Free</span>
+              <span class="chip chip-amber">☕ Perfect espresso spot</span>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot active-dot"></div>
+            <div class="tl-time text-orange">09:30 – 10:15</div>
+            <div class="tl-heading">🛒 Lidl — Stock up the Airbnb</div>
+            <div class="tl-body">
+              Walk ~20–25 min from Piazza Cavour to the Lidl on <strong>Via Innocenzo XI 70</strong>. Opens around 08:00. Cards accepted; bring reusable bag. Buy groceries for your Airbnb stay.
+            </div>
+            <a class="map-link" href="https://maps.google.com/?q=Lidl,+Via+Innocenzo+XI+70,+Como" target="_blank">📍 Lidl Como</a>
+
+            <div class="section-label mt-8">🛍️ Suggested shopping list</div>
+            <div class="grocery-grid">
+              <div class="grocery-item">🍞 Bread / croissants</div>
+              <div class="grocery-item">🥛 Milk, coffee, tea</div>
+              <div class="grocery-item">🍯 Butter + jam / Nutella</div>
+              <div class="grocery-item">🥛 Yogurt & juice</div>
+              <div class="grocery-item">🧀 Cheese & salami</div>
+              <div class="grocery-item">🍝 Pasta & sauce</div>
+              <div class="grocery-item">🍎 Fruit & snacks</div>
+              <div class="grocery-item">💧 Water 1–2 L pp</div>
+              <div class="grocery-item">🍷 Wine / beer (optional)</div>
+              <div class="grocery-item">🧻 Paper towels / soap</div>
+            </div>
+
+            <div class="alert alert-blue mt-12">
+              <div class="alert-icon">💡</div>
+              <div>Pack <strong>Greenway snacks</strong> separately right here — a bag of fruit, energy bars, and your 1 L water bottle for the afternoon walk.</div>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot active-dot"></div>
+            <div class="tl-time text-orange">10:15 – 11:05</div>
+            <div class="tl-heading">🚶 Walk to C10 Bus Stop</div>
+            <div class="tl-body">
+              Head to <strong>Piazza Matteotti</strong> or the lakefront bus stop for the C10. Buy your ticket at the tabacchi nearby or on board in cash (~€3.50). <strong class="text-rose">Validate in the yellow machine the moment you board.</strong>
+            </div>
+            <a class="map-link" href="https://maps.google.com/?q=Piazza+Matteotti,+Como" target="_blank">📍 Bus stop Como</a>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot active-dot"></div>
+            <div class="tl-time text-orange">11:10</div>
+            <div class="tl-heading">🚌 C10 Bus → Colonno (50 min)</div>
+            <div class="tl-body">
+              Sit on the <strong>right side</strong> for stunning lake views as the bus winds along the western shore. Route: Como → Cernobbio → Laglio (George Clooney's villa! 👀) → Argegno → <strong>Colonno</strong>. Verify exact departure on <a href="https://www.asfautolinee.it" target="_blank">asfautolinee.it</a> closer to the date.
+            </div>
+            <div class="chips mt-8">
+              <span class="chip chip-orange">~€3.50</span>
+              <span class="chip chip-gray">50 min ride</span>
+              <span class="chip chip-amber">🪟 Sit right side!</span>
+            </div>
+            <div class="alert alert-red mt-8">
+              <div class="alert-icon">🚨</div>
+              <div><strong>MUST validate</strong> your ticket in the yellow machine when boarding. Fine is €50+. No exceptions.</div>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot active-dot"></div>
+            <div class="tl-time text-orange">12:00 – 13:00</div>
+            <div class="tl-heading">🏡 Check-in & Reset in Colonno</div>
+            <div class="tl-body">
+              Check in to the Airbnb at 12:00 (early check-in confirmed). Unpack essentials, store groceries in fridge, test Wi-Fi, and charge your devices + power bank. Eat a light lunch from your groceries — you don't need to go anywhere.
+            </div>
+            <a class="map-link" href="https://maps.google.com/?q=Colonno,+Italy" target="_blank">📍 Colonno, Italy</a>
+            <div class="info-row mt-6">
+              <span class="info-pill">👟 Change into walking shoes</span>
+              <span class="info-pill">🧴 Apply sunscreen</span>
+              <span class="info-pill">🎒 Pack Greenway daypack</span>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot active-dot"></div>
+            <div class="tl-time text-orange">13:00 – 15:00</div>
+            <div class="tl-heading">🥾 Greenway del Lago di Como</div>
+            <div class="tl-body">
+              One of the most beautiful easy walks in Italy. The ancient <strong>Via Regina</strong> hugs the western shoreline with UNESCO views at every corner.
+            </div>
+
+            <div class="alert alert-green mt-8">
+              <div class="alert-icon">✨</div>
+              <div><strong>3.5 km total</strong> — paved, easy, flat with gentle undulations. Budget 1.5–2 hours including photo stops. <strong>You carry snacks</strong>, so no need to find food along the way — Lenno restaurants close at 15:00.</div>
+            </div>
+
+            <!-- Greenway spots -->
+            <div class="spot-card mt-12">
+              <div class="spot-header">
+                <div class="spot-name">📍 Colonno – km 0</div>
+                <span class="chip chip-orange">Start here</span>
+              </div>
+              <div class="spot-body">Start at the lakefront. Follow the green "Greenway" signs.</div>
+              <a class="map-link" href="https://maps.google.com/?q=Colonno+Lakefront,+Italy" target="_blank">📍 Open in Maps</a>
+            </div>
+
+            <div class="spot-card">
+              <div class="spot-header">
+                <div class="spot-name">⛪ Sala Comacina – km 0.8 (~10 min)</div>
+                <span class="chip chip-gray">5–10 min stop</span>
+              </div>
+              <div class="spot-body">Church of San Lorenzo and gorgeous views across to <strong>Isola Comacina</strong> — the only island on Lake Como. A quick photo stop.</div>
+              <a class="map-link" href="https://maps.google.com/?q=Sala+Comacina,+Italy" target="_blank">📍 Open in Maps</a>
+            </div>
+
+            <div class="spot-card">
+              <div class="spot-header">
+                <div class="spot-name">⭐ Ossuccio – km 2.0 (~25–30 min)</div>
+                <span class="chip chip-amber">Main photo stop – 20 min</span>
+              </div>
+              <div class="spot-body">
+                The highlight of the walk. <strong>Chiesa Santa Maria Maddalena</strong> has the most iconic bell tower on the lake — Romanesque, 11th century. The <strong>Sacro Monte UNESCO site</strong> rises behind it. Best Isola Comacina views. Spend 20–30 minutes here.
+              </div>
+              <a class="map-link" href="https://maps.google.com/?q=Chiesa+di+Santa+Maria+Maddalena,+Ossuccio" target="_blank">📍 Bell Tower</a>
+              <a class="map-link" href="https://maps.google.com/?q=Sacro+Monte+di+Ossuccio" target="_blank">📍 Sacro Monte</a>
+            </div>
+
+            <div class="spot-card">
+              <div class="spot-header">
+                <div class="spot-name">🏘️ Lenno – km 3.5 (~45 min)</div>
+                <span class="chip chip-green">Walk finish</span>
+              </div>
+              <div class="spot-body">Charming lakeside town with historic villas and the ferry terminal you'll use on Day 3. Sit briefly by the lake before heading back.</div>
+              <a class="map-link" href="https://maps.google.com/?q=Lenno,+Italy" target="_blank">📍 Lenno village</a>
+              <a class="map-link" href="https://maps.google.com/?q=Imbarcadero+Lenno" target="_blank">📍 Ferry pier</a>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot active-dot"></div>
+            <div class="tl-time text-orange">15:00+</div>
+            <div class="tl-heading">🌆 Return to Colonno & Evening</div>
+            <div class="tl-body">
+              From Lenno, either take the <strong>C10 bus</strong> (~5 min, ~€2) or walk back along the Greenway (1.5–2 h if you have energy). Shower, rest, enjoy the lakefront from Colonno.
+            </div>
+            <div class="info-row mt-6">
+              <span class="info-pill">🍝 Cook at Airbnb or head to Argegno / Sala Comacina</span>
+              <span class="info-pill">🛌 Rest up for Day 2!</span>
+            </div>
+            <a class="map-link" href="https://maps.google.com/?q=Argegno,+Italy" target="_blank">📍 Argegno (nearest village)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ╔══════════════ DAY 2 ══════════════╗ -->
+    <div class="panel" id="panel-day2">
+
+      <div class="day-banner banner-d2" data-emoji="⛴️">
+        <div class="day-banner-kicker">Day 2 — Friday, April 17</div>
+        <div class="day-banner-title">Menaggio & Varenna</div>
+        <div class="day-banner-sub">Western shore charm, then a 15-min ferry to romantic Varenna</div>
+      </div>
+
+      <div class="alert alert-blue">
+        <div class="alert-icon">💡</div>
+        <div>Today is all about two contrasting vibes: <strong>Menaggio</strong> is lively and walkable, while <strong>Varenna</strong> is intimate and colorful. The cross-lake ferry connecting them is one of the best €4.60 you'll spend.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon bg-sky">⏱️</div>
+          <div>
+            <div class="card-title">Full Day Schedule</div>
+          </div>
+        </div>
+
+        <div class="timeline mt-12">
+          <div class="tl-item">
+            <div class="tl-dot sky-dot"></div>
+            <div class="tl-time text-sky">Morning</div>
+            <div class="tl-heading">🌅 Breakfast + Head to Menaggio</div>
+            <div class="tl-body">
+              Breakfast at Airbnb. Then take the <strong>C10 bus</strong> from Colonno → Menaggio (~25–30 min, ~€3–4). Or bus to Lenno + ferry to Menaggio (~20 min boat, ~€5–6) for a scenic start.
+            </div>
+            <a class="map-link" href="https://maps.google.com/?q=Menaggio,+Italy" target="_blank">📍 Menaggio</a>
+            <div class="chips mt-8">
+              <span class="chip chip-sky">Target arrival ~10:30</span>
+              <span class="chip chip-gray">C10 bus ~€3–4</span>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot sky-dot"></div>
+            <div class="tl-time text-sky">10:30 – 12:30</div>
+            <div class="tl-heading">🏘️ Explore Menaggio</div>
+            <div class="tl-body">Menaggio has a lovely lakeside vibe without the tourist intensity of Bellagio.</div>
+
+            <div class="spot-card mt-8">
+              <div class="spot-header">
+                <div class="spot-name">🏛️ Piazza Garibaldi</div>
+                <span class="chip chip-sky">Central hub</span>
+              </div>
+              <div class="spot-body">Menaggio's main square with cafés, gelato shops and lake views. Start here.</div>
+              <a class="map-link" href="https://maps.google.com/?q=Piazza+Garibaldi,+Menaggio" target="_blank">📍 Open in Maps</a>
+            </div>
+
+            <div class="spot-card">
+              <div class="spot-header">
+                <div class="spot-name">🌊 Lakefront Promenade</div>
+                <span class="chip chip-gray">30 min walk</span>
+              </div>
+              <div class="spot-body">Long scenic walkway with Swiss Alps visible on clear days. Great for morning photos.</div>
+              <a class="map-link" href="https://maps.google.com/?q=Lungolago+Menaggio" target="_blank">📍 Open in Maps</a>
+            </div>
+
+            <div class="spot-card">
+              <div class="spot-header">
+                <div class="spot-name">🛍️ Via Calvi – Historic Center</div>
+                <span class="chip chip-gray">Wander freely</span>
+              </div>
+              <div class="spot-body">Small alleys, local shops, artisan products. Perfect for a slow stroll.</div>
+              <a class="map-link" href="https://maps.google.com/?q=Via+Calvi,+Menaggio" target="_blank">📍 Open in Maps</a>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot sky-dot"></div>
+            <div class="tl-time text-sky">12:30 – 14:00</div>
+            <div class="tl-heading">🍣 Lunch in Menaggio</div>
+            <div class="tl-body">Two good directions:</div>
+
+            <div class="fact-card bg-sky mt-8" style="border:1px solid #bae6fd;">
+              <div class="fact-emoji">🍣</div>
+              <div class="fact-content">
+                <div class="fact-title text-sky">Ni Sushi — Asian option</div>
+                <div class="fact-body">Japanese / sushi / seafood. ≈4.6★, "wonderful and authentic". The only Asian restaurant in the Lake Como villages! Reserve if you want a specific time.</div>
+              </div>
+            </div>
+            <a class="map-link" href="https://maps.google.com/?q=Ni+Sushi+Menaggio" target="_blank">📍 Ni Sushi Menaggio</a>
+
+            <div class="fact-card bg-orange mt-8" style="border:1px solid #fed7aa;">
+              <div class="fact-emoji">🍕</div>
+              <div class="fact-content">
+                <div class="fact-title text-orange">Italian pizzerias</div>
+                <div class="fact-body">"Amazing pizzas, fast service." Great for a quick sit-down lunch before catching the Varenna ferry.</div>
+              </div>
+            </div>
+            <div class="alert alert-amber mt-8">
+              <div class="alert-icon">⏰</div>
+              <div>Lunch window: <strong>12:00–14:30</strong>. Kitchens close around 15:00 for siesta!</div>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot sky-dot"></div>
+            <div class="tl-time text-sky">14:00 – 14:30</div>
+            <div class="tl-heading">⛴️ Ferry: Menaggio → Varenna</div>
+            <div class="tl-body">
+              Walk to the <strong>Menaggio ferry terminal</strong>. The car/passenger traghetto crosses the lake to Varenna in just <strong>15 minutes</strong>. Stunning views of both shorelines and the mountain backdrop.
+            </div>
+            <a class="map-link" href="https://maps.google.com/?q=Imbarcadero+Menaggio" target="_blank">📍 Menaggio Ferry</a>
+            <a class="map-link" href="https://maps.google.com/?q=Imbarcadero+Varenna" target="_blank">📍 Varenna Ferry</a>
+            <div class="chips mt-8">
+              <span class="chip chip-sky">~15 min crossing</span>
+              <span class="chip chip-gray">~€4.60 one-way</span>
+              <span class="chip chip-amber">📸 Great shot mid-crossing!</span>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot sky-dot"></div>
+            <div class="tl-time text-sky">14:30 – 18:00</div>
+            <div class="tl-heading">🌸 Explore Varenna</div>
+            <div class="tl-body">Varenna is arguably the most photogenic village on the lake — small, car-free on the waterfront, and bursting with color.</div>
+
+            <div class="spot-card mt-8">
+              <div class="spot-header">
+                <div class="spot-name">🚶 Lakeside Promenade</div>
+                <span class="chip chip-sky">Must walk</span>
+              </div>
+              <div class="spot-body">Colorful houses stacked above the narrow lakeside path. Iconic photos guaranteed.</div>
+              <a class="map-link" href="https://maps.google.com/?q=Passeggiata+degli+Innamorati,+Varenna" target="_blank">📍 Open in Maps</a>
+            </div>
+
+            <div class="spot-card">
+              <div class="spot-header">
+                <div class="spot-name">🏛️ Piazza San Giorgio</div>
+                <span class="chip chip-gray">10 min</span>
+              </div>
+              <div class="spot-body">Central square with a 14th-century church. Good spot to sit and sip a gelato.</div>
+              <a class="map-link" href="https://maps.google.com/?q=Piazza+San+Giorgio,+Varenna" target="_blank">📍 Open in Maps</a>
+            </div>
+
+            <div class="spot-card">
+              <div class="spot-header">
+                <div class="spot-name">🌺 Villa Monastero (optional)</div>
+                <span class="chip chip-violet">Extra ~€5</span>
+              </div>
+              <div class="spot-body">Botanical gardens along the lakefront. Check hours on-site — typically ~09:30–19:30 in spring. Skip if pressed for time.</div>
+              <a class="map-link" href="https://maps.google.com/?q=Villa+Monastero,+Varenna" target="_blank">📍 Villa Monastero</a>
+            </div>
+
+            <a class="map-link" href="https://maps.google.com/?q=Varenna,+Italy" target="_blank">📍 Varenna village</a>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot sky-dot"></div>
+            <div class="tl-time text-sky">Evening</div>
+            <div class="tl-heading">🌙 Return to Colonno</div>
+            <div class="tl-body">
+              Ferry back Varenna → Menaggio, then C10 bus Menaggio → Colonno. Check last bus and ferry times on <a href="https://www.asfautolinee.it" target="_blank">asfautolinee.it</a> and <a href="https://www.navigazionelaghi.it" target="_blank">navigazionelaghi.it</a> before heading out in the morning.
+            </div>
+            <div class="alert alert-red mt-8">
+              <div class="alert-icon">🚨</div>
+              <div><strong>Check last ferry and C10 times each morning</strong> before you leave. Times change by season and day.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ╔══════════════ DAY 3 ══════════════╗ -->
+    <div class="panel" id="panel-day3">
+
+      <div class="day-banner banner-d3" data-emoji="🏛️">
+        <div class="day-banner-kicker">Day 3 — Saturday, April 18</div>
+        <div class="day-banner-title">Bellagio & Villa del Balbianello</div>
+        <div class="day-banner-sub">The crown-jewel day — Bellagio morning, Star Wars villa afternoon, farewell dinner</div>
+      </div>
+
+      <div class="alert alert-green">
+        <div class="alert-icon">⭐</div>
+        <div>This is your biggest day. <strong>Villa del Balbianello is pre-booked at 14:00.</strong> Do not miss the Lenno ferry. Check <a href="https://www.navigazionelaghi.it" target="_blank">navigazionelaghi.it</a> the night before for exact Colonno → Bellagio times.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon bg-green">⏱️</div>
+          <div>
+            <div class="card-title">Full Day Schedule</div>
+          </div>
+        </div>
+
+        <div class="timeline mt-12">
+          <div class="tl-item">
+            <div class="tl-dot green-dot"></div>
+            <div class="tl-time text-green">Morning</div>
+            <div class="tl-heading">⛴️ Ferry to Bellagio</div>
+            <div class="tl-body">
+              After breakfast, walk to Colonno/Sala Comacina ferry stop. You may need a change in Lenno or Tremezzo. Total journey ~25–35 min depending on connections. Consider buying a <strong>Circular ticket (~€15–20)</strong> for the day — unlimited stops on the western/central lake.
+            </div>
+            <a class="map-link" href="https://maps.google.com/?q=Imbarcadero+Bellagio" target="_blank">📍 Bellagio Ferry Pier</a>
+            <div class="chips mt-8">
+              <span class="chip chip-green">Circular ticket ~€15–20</span>
+              <span class="chip chip-gray">~25–35 min total</span>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot green-dot"></div>
+            <div class="tl-time text-green">09:30 – 12:30</div>
+            <div class="tl-heading">🏰 Explore Bellagio</div>
+            <div class="tl-body">The most famous village on Lake Como, and for good reason. Take it slow here.</div>
+
+            <div class="spot-card mt-8">
+              <div class="spot-header">
+                <div class="spot-name">🏛️ Historic Center</div>
+                <span class="chip chip-green">Allow 1 hour</span>
+              </div>
+              <div class="spot-body">Elegant cobblestone streets, Via Garibaldi & Via Serbelloni, luxury shops, steep staircases (salite). Watch your step on the wet stone.</div>
+              <a class="map-link" href="https://maps.google.com/?q=Bellagio,+Italy" target="_blank">📍 Bellagio center</a>
+            </div>
+
+            <div class="spot-card">
+              <div class="spot-header">
+                <div class="spot-name">🌺 Villa Melzi d'Eril Gardens</div>
+                <span class="chip chip-green">45–60 min | ~€7</span>
+              </div>
+              <div class="spot-body">
+                Gorgeous neoclassical villa with lakeside gardens, a Japanese garden and Canova-style sculptures. <strong>Open:</strong> typically 09:30–18:00, last entry ~17:30.
+              </div>
+              <a class="map-link" href="https://maps.google.com/?q=Villa+Melzi,+Bellagio" target="_blank">📍 Villa Melzi</a>
+              <div class="chips mt-6">
+                <span class="chip chip-green">~€7</span>
+                <span class="chip chip-gray">09:30–18:00</span>
+                <span class="chip chip-amber">🌸 Peak azalea bloom in April!</span>
+              </div>
+            </div>
+
+            <div class="spot-card">
+              <div class="spot-header">
+                <div class="spot-name">⭐ Punta Spartivento</div>
+                <span class="chip chip-amber">Must-see · Free</span>
+              </div>
+              <div class="spot-body">
+                "The point where the wind divides" — the very tip of Bellagio's peninsula where the lake splits into the Como and Lecco branches. Best panoramic views in Italy. Free, no entrance fee.
+              </div>
+              <a class="map-link" href="https://maps.google.com/?q=Punta+Spartivento,+Bellagio" target="_blank">📍 Punta Spartivento</a>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot green-dot"></div>
+            <div class="tl-time text-green">12:30 – 13:15</div>
+            <div class="tl-heading">🍝 Lunch in Bellagio</div>
+            <div class="tl-body">Three good options:</div>
+
+            <div class="fact-card bg-orange mt-8" style="border:1px solid #fed7aa;">
+              <div class="fact-emoji">🍕</div>
+              <div class="fact-content">
+                <div class="fact-title text-orange">Lake-view terraces</div>
+                <div class="fact-body">Simple but stunning. Great pizzas and pasta with the Bellagio lakefront right in front of you.</div>
+              </div>
+            </div>
+
+            <div class="fact-card bg-green mt-6" style="border:1px solid #a7f3d0;">
+              <div class="fact-emoji">🐟</div>
+              <div class="fact-content">
+                <div class="fact-title text-green">Italian / Seafood mid-range</div>
+                <div class="fact-body">Excellent pasta and lake fish. "Can't wait to be here again!" reviews. Reserve ahead on Saturdays.</div>
+              </div>
+            </div>
+
+            <div class="fact-card bg-violet mt-6" style="border:1px solid #ddd6fe;">
+              <div class="fact-emoji">🍄</div>
+              <div class="fact-content">
+                <div class="fact-title text-violet">Splurge option</div>
+                <div class="fact-body">Famous for truffle tagliatelle and blue cheese risotto — "best risotto in Italy!" Worth booking ahead if it's a special occasion.</div>
+              </div>
+            </div>
+
+            <a class="map-link" href="https://maps.google.com/?q=restaurants+Bellagio+Lake+Como" target="_blank">📍 Bellagio restaurants area</a>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot green-dot"></div>
+            <div class="tl-time text-green">13:15 – 13:45</div>
+            <div class="tl-heading">⛴️ Ferry: Bellagio → Lenno</div>
+            <div class="tl-body">
+              Take the ferry from Bellagio to Lenno (~25–35 min). This should be covered by your circular ticket. <strong>Be at the Lenno pier by 13:45</strong> at the latest to walk comfortably to the villa.
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot green-dot"></div>
+            <div class="tl-time text-green">13:45 – 14:00</div>
+            <div class="tl-heading">🚶 15-min Walk to Villa del Balbianello</div>
+            <div class="tl-body">
+              From Lenno pier, follow the lakeside path and signs "Villa del Balbianello". Scenic 15-minute walk.
+            </div>
+            <a class="map-link" href="https://maps.google.com/?q=Villa+del+Balbianello" target="_blank">📍 Villa del Balbianello</a>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot green-dot"></div>
+            <div class="tl-time text-green">14:00 – 16:30</div>
+            <div class="tl-heading">🏛️ Villa del Balbianello — Crown Jewel</div>
+            <div class="tl-body">
+              Arguably the most spectacular villa in Italy. Perched on a wooded peninsula with water on three sides.
+            </div>
+
+            <div class="grid-2 mt-12">
+              <div class="fact-card bg-green" style="border:1px solid #a7f3d0;">
+                <div class="fact-emoji">🎬</div>
+                <div class="fact-content">
+                  <div class="fact-title text-green">Star Wars Episode II</div>
+                  <div class="fact-body">The loggia is where Padmé & Anakin got married. Recreate the shot!</div>
+                </div>
+              </div>
+              <div class="fact-card bg-sky" style="border:1px solid #bae6fd;">
+                <div class="fact-emoji">🎬</div>
+                <div class="fact-content">
+                  <div class="fact-title text-sky">Casino Royale</div>
+                  <div class="fact-body">James Bond's recovery scene was filmed here. Very recognizable if you've seen the film.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-label mt-12">🌿 What to see</div>
+            <div class="spot-card">
+              <div class="spot-name">Terraced Gardens</div>
+              <div class="spot-body">Multi-level gardens cascading down to the water with manicured paths.</div>
+            </div>
+            <div class="spot-card">
+              <div class="spot-name">18th-Century Villa Interior</div>
+              <div class="spot-body">Cardinal Durini's residence and explorer Guido Monzino's collections — maps, paintings, artifacts.</div>
+            </div>
+            <div class="spot-card">
+              <div class="spot-name">⭐ The Loggia</div>
+              <div class="spot-body">Iconic columned terrace with 360° lake views. This is the spot. Afternoon light (your slot) is perfect here.</div>
+            </div>
+
+            <div class="chips mt-8">
+              <span class="chip chip-green">~€20–25 pp</span>
+              <span class="chip chip-gray">Pre-booked ✅</span>
+              <span class="chip chip-amber">📸 Afternoon light is ideal</span>
+              <span class="chip chip-gray">Allow 1.5–2 hrs</span>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot green-dot"></div>
+            <div class="tl-time text-green">17:00+</div>
+            <div class="tl-heading">🍷 Farewell Dinner (pre-reserved)</div>
+            <div class="tl-body">
+              Walk back to Lenno center for your reserved dinner. Italian/Mediterranean/Lombard restaurants with "excellent pasta". Reserve for ~19:30–20:00. After dinner, C10 bus or walk back to Colonno.
+            </div>
+            <a class="map-link" href="https://maps.google.com/?q=Lenno+restaurants,+Italy" target="_blank">📍 Lenno restaurants</a>
+            <a class="map-link" href="https://maps.google.com/?q=Lenno,+Italy" target="_blank">📍 Lenno center</a>
+
+            <div class="chips mt-8">
+              <span class="chip chip-rose">Pre-reserved ✅</span>
+              <span class="chip chip-gray">🕙 Dinner from 19:00</span>
+              <span class="chip chip-amber">🥂 Celebrate the trip!</span>
+            </div>
+
+            <div class="section-label mt-12">📸 Today's must-have photos</div>
+            <div class="chips">
+              <span class="chip chip-green">Villa loggia Star Wars spot</span>
+              <span class="chip chip-sky">Terraced gardens + lake</span>
+              <span class="chip chip-orange">Punta Spartivento panorama</span>
+              <span class="chip chip-violet">Bellagio waterfront</span>
+              <span class="chip chip-gray">Villa Melzi azaleas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ╔══════════════ DAY 4 ══════════════╗ -->
+    <div class="panel" id="panel-day4">
+
+      <div class="day-banner banner-d4" data-emoji="🚆">
+        <div class="day-banner-kicker">Day 4 — Sunday, April 19</div>
+        <div class="day-banner-title">Departure Day</div>
+        <div class="day-banner-sub">Early bus to Como, then train to your next adventure</div>
+      </div>
+
+      <div class="alert alert-red">
+        <div class="alert-icon">⏰</div>
+        <div>The <strong>07:00 C10 from Colonno</strong> is your only option for a comfortable connection. Do not sleep through it. Set two alarms.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon bg-violet">⏱️</div>
+          <div><div class="card-title">Departure Schedule</div></div>
+        </div>
+
+        <div class="timeline mt-12">
+          <div class="tl-item">
+            <div class="tl-dot violet-dot"></div>
+            <div class="tl-time text-violet">06:15</div>
+            <div class="tl-heading">⏰ Wake up & quick breakfast</div>
+            <div class="tl-body">Light breakfast with any remaining groceries. Final room check — phone charger, passport, all souvenirs.</div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot violet-dot"></div>
+            <div class="tl-time text-violet">06:50</div>
+            <div class="tl-heading">🚶 Walk to Colonno bus stop</div>
+            <div class="tl-body">Walk to <strong>Colonno, Piazza Matteotti</strong> a few minutes early. Enjoy one last look at the lake in the early morning light.</div>
+            <a class="map-link" href="https://maps.google.com/?q=Colonno,+Piazza+Matteotti,+Bus+Stop" target="_blank">📍 Colonno bus stop</a>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot violet-dot"></div>
+            <div class="tl-time text-violet">07:00</div>
+            <div class="tl-heading">🚌 C10 Bus → Como (50 min)</div>
+            <div class="tl-body">
+              C10 from Colonno → Como. ~50 min journey. Arrive Como ~07:50.
+            </div>
+            <div class="chips mt-8">
+              <span class="chip chip-violet">07:00 departure</span>
+              <span class="chip chip-gray">~50 min</span>
+              <span class="chip chip-amber">🪟 Last lake views!</span>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot violet-dot"></div>
+            <div class="tl-time text-violet">07:50</div>
+            <div class="tl-heading">🚆 Arrive Como → Onward train</div>
+            <div class="tl-body">
+              You're at Como San Giovanni or nearby. Connect to trains.
+            </div>
+            <a class="map-link" href="https://maps.google.com/?q=Stazione+Como+San+Giovanni" target="_blank">📍 Como station</a>
+            <div class="info-row mt-8">
+              <span class="info-pill">🚆 Como → Milan: ~30 min frequency, 1 h ride</span>
+              <span class="info-pill">🇨🇭 Como → Lugano / Zurich: also available</span>
+              <span class="info-pill">🇮🇹 Como → other Italian cities: check Trenitalia</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Checklist -->
+        <div class="section-label">✅ Pre-departure checklist</div>
+        <div class="grid-2">
+          <div class="fact-card bg-green" style="border:1px solid #a7f3d0;">
+            <div class="fact-emoji">🪪</div>
+            <div class="fact-content">
+              <div class="fact-title text-green">Documents</div>
+              <div class="fact-body">Passport / ID, wallet, cards, remaining cash</div>
+            </div>
+          </div>
+          <div class="fact-card bg-sky" style="border:1px solid #bae6fd;">
+            <div class="fact-emoji">📱</div>
+            <div class="fact-content">
+              <div class="fact-title text-sky">Electronics</div>
+              <div class="fact-body">Phone, charger, power bank, EU plug adapter</div>
+            </div>
+          </div>
+          <div class="fact-card bg-amber" style="border:1px solid #fde68a;">
+            <div class="fact-emoji">🎫</div>
+            <div class="fact-content">
+              <div class="fact-title text-amber">Tickets</div>
+              <div class="fact-body">Onward train tickets saved offline or in wallet</div>
+            </div>
+          </div>
+          <div class="fact-card bg-violet" style="border:1px solid #ddd6fe;">
+            <div class="fact-emoji">📸</div>
+            <div class="fact-content">
+              <div class="fact-title text-violet">Memories</div>
+              <div class="fact-body">Camera, phone photos backed up if possible, souvenirs!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ╔══════════════ FOOD & INFO ══════════════╗ -->
+    <div class="panel" id="panel-food">
+
+      <div class="day-banner banner-food" data-emoji="🍝">
+        <div class="day-banner-kicker">Food & Practical Info</div>
+        <div class="day-banner-title">Restaurants, Groceries & Transport</div>
+        <div class="day-banner-sub">Open this tab whenever you need logistics or food ideas on the go</div>
+      </div>
+
+      <!-- Dining tips -->
+      <div class="section-label">🕐 Dining Hours — Know Before You Go</div>
+      <div class="grid-2 mb-12">
+        <div class="fact-card bg-green" style="border:1px solid #a7f3d0;">
+          <div class="fact-emoji">🥗</div>
+          <div class="fact-content">
+            <div class="fact-title text-green">Lunch</div>
+            <div class="fact-body">12:00–14:30. Kitchens stop at 15:00 sharp. Don't arrive at 14:45.</div>
+          </div>
+        </div>
+        <div class="fact-card bg-rose" style="border:1px solid #fecdd3;">
+          <div class="fact-emoji">😴</div>
+          <div class="fact-content">
+            <div class="fact-title text-rose">Siesta</div>
+            <div class="fact-body">15:00–19:00. Most restaurants fully closed. Plan around this.</div>
+          </div>
+        </div>
+        <div class="fact-card bg-orange" style="border:1px solid #fed7aa;">
+          <div class="fact-emoji">🍷</div>
+          <div class="fact-content">
+            <div class="fact-title text-orange">Dinner</div>
+            <div class="fact-body">19:00–22:00. Never arrive before 19:00 — kitchen not ready.</div>
+          </div>
+        </div>
+        <div class="fact-card bg-amber" style="border:1px solid #fde68a;">
+          <div class="fact-emoji">💡</div>
+          <div class="fact-content">
+            <div class="fact-title text-amber">Coperto</div>
+            <div class="fact-body">€1–3 table charge per person is completely standard in Italy. Not a scam.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Restaurants by village -->
+      <div class="section-label">🍴 Restaurants by Village</div>
+
+      <div class="card mb-12">
+        <div class="card-header">
+          <div class="card-icon bg-orange">🏘️</div>
+          <div><div class="card-title">Colonno, Argegno & Sala Comacina</div></div>
+        </div>
+        <div class="card-body">
+          <div class="alert alert-blue">
+            <div class="alert-icon">💡</div>
+            <div>Colonno itself is tiny — think of it as your quiet base. Head to <strong>Argegno</strong> (1 bus stop) or <strong>Sala Comacina</strong> (5 min walk) for food options.</div>
+          </div>
+          <div class="spot-card mt-12">
+            <div class="spot-header">
+              <div class="spot-name">🍕 Restaurants in Argegno</div>
+              <span class="chip chip-orange">5 min</span>
+            </div>
+            <div class="spot-body">Bars, local trattorie, simple pasta. Cash often preferred.</div>
+            <a class="map-link" href="https://maps.google.com/?q=restaurants+Argegno+Italy" target="_blank">📍 Argegno restaurants</a>
+          </div>
+          <div class="spot-card">
+            <div class="spot-header">
+              <div class="spot-name">🌊 Lido di Sala Comacina</div>
+              <span class="chip chip-sky">5 min walk</span>
+            </div>
+            <div class="spot-body">Lakeside setting with Isola Comacina views. Good for a casual dinner.</div>
+            <a class="map-link" href="https://maps.google.com/?q=Sala+Comacina,+Italy" target="_blank">📍 Sala Comacina</a>
+          </div>
+          <div class="spot-card">
+            <div class="spot-header">
+              <div class="spot-name">🏔️ Mountain restaurants (uphill)</div>
+              <span class="chip chip-gray">Taxi recommended</span>
+            </div>
+            <div class="spot-body">Lombard mountain food: <strong>pizzoccheri</strong> (buckwheat pasta with cheese & butter), polenta, bresaola. Via ai Monti area. Hours roughly 08:00–21:00, cash only.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-12">
+        <div class="card-header">
+          <div class="card-icon bg-rose">🍷</div>
+          <div><div class="card-title">Lenno — Farewell Dinner Area</div></div>
+        </div>
+        <div class="card-body">
+          <div class="spot-card">
+            <div class="spot-header">
+              <div class="spot-name">🍝 Italian / Mediterranean / Lombard</div>
+              <span class="chip chip-rose">Reserve ahead ✅</span>
+            </div>
+            <div class="spot-body">"Excellent pasta." Good for a proper sit-down farewell dinner. 5 min from ferry pier. Reserve for Friday/Saturday evenings.</div>
+            <a class="map-link" href="https://maps.google.com/?q=Ristorante+Giglio+Lenno" target="_blank">📍 Lenno restaurants</a>
+          </div>
+          <div class="spot-card">
+            <div class="spot-header">
+              <div class="spot-name">🐟 Seafood options</div>
+              <span class="chip chip-sky">Good value</span>
+            </div>
+            <div class="spot-body">"Excellent value, good fish." Great if you like lake perch (persico) and trout (trota).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-12">
+        <div class="card-header">
+          <div class="card-icon bg-sky">⛴️</div>
+          <div><div class="card-title">Menaggio</div></div>
+        </div>
+        <div class="card-body">
+          <div class="spot-card">
+            <div class="spot-header">
+              <div class="spot-name">🍣 Ni Sushi</div>
+              <div>⭐ 4.6 (77 reviews)</div>
+            </div>
+            <div class="spot-body">Japanese / sushi / seafood. "Wonderful and authentic." The only Asian restaurant in the Lake Como villages! Reserve if possible.</div>
+            <a class="map-link" href="https://maps.google.com/?q=Ni+Sushi+Menaggio" target="_blank">📍 Ni Sushi</a>
+          </div>
+          <div class="spot-card">
+            <div class="spot-header">
+              <div class="spot-name">🍕 Italian Pizzerias</div>
+              <span class="chip chip-orange">Good for lunch</span>
+            </div>
+            <div class="spot-body">"Amazing pizzas, fast service." Great for a quick and satisfying lunch before the Varenna ferry.</div>
+            <a class="map-link" href="https://maps.google.com/?q=pizza+restaurant+Menaggio" target="_blank">📍 Menaggio eateries</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-12">
+        <div class="card-header">
+          <div class="card-icon bg-green">🏰</div>
+          <div><div class="card-title">Bellagio</div></div>
+        </div>
+        <div class="card-body">
+          <div class="spot-card">
+            <div class="spot-header">
+              <div class="spot-name">🍕 Lake-view Terrace Pizzerias</div>
+              <span class="chip chip-gray">€–€€</span>
+            </div>
+            <div class="spot-body">"Amazing views, great terrace." Best bang-for-your-buck in Bellagio.</div>
+            <a class="map-link" href="https://maps.google.com/?q=restaurants+with+lake+view+Bellagio" target="_blank">📍 Bellagio lake-view spots</a>
+          </div>
+          <div class="spot-card">
+            <div class="spot-header">
+              <div class="spot-name">🍄 Splurge Option</div>
+              <span class="chip chip-violet">€€€–€€€€</span>
+            </div>
+            <div class="spot-body">Famous truffle tagliatelle and blue cheese risotto — "best risotto in Italy!" reviews. Reserve well ahead.</div>
+          </div>
+          <div class="spot-card">
+            <div class="spot-header">
+              <div class="spot-name">🐟 Seafood & Italian</div>
+              <span class="chip chip-green">€€</span>
+            </div>
+            <div class="spot-body">"Can't wait to be here again!" Excellent for lake fish, risotto, pasta. Reserve ahead for lunch on Saturdays.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Groceries -->
+      <div class="section-label">🛒 Grocery Stores — Nearest to Farthest from Colonno</div>
+
+      <div class="card mb-12">
+        <div class="spot-card" style="margin-bottom:8px;">
+          <div class="spot-header">
+            <div class="spot-name">⭐ Bazar Alimentari — Argegno</div>
+            <span class="chip chip-orange">Closest!</span>
+          </div>
+          <div class="spot-body">
+            <strong>Via Cacciatori delle Alpi 53, Argegno</strong><br>
+            Mon–Fri: 08:30–12:00, 16:00–18:00 | Sat: 08:30–19:00 | Sun: 08:30–12:00<br>
+            Basics, groceries, snacks, bus tickets. May be cash-only — bring cash!
+          </div>
+          <a class="map-link" href="https://maps.google.com/?q=Via+Cacciatori+delle+Alpi+53,+Argegno" target="_blank">📍 Open in Maps</a>
+        </div>
+        <div class="spot-card" style="margin-bottom:8px;">
+          <div class="spot-header">
+            <div class="spot-name">Minimarket Argegno</div>
+            <span class="chip chip-gray">Also close</span>
+          </div>
+          <div class="spot-body">
+            Via Cacciatori delle Alpi 20. Mon–Sat 08:00–12:30, 15:00–19:00. Fresh produce & local products.
+          </div>
+          <a class="map-link" href="https://maps.google.com/?q=Via+Cacciatori+delle+Alpi+20,+Argegno" target="_blank">📍 Open in Maps</a>
+        </div>
+        <div class="spot-card" style="margin-bottom:8px;">
+          <div class="spot-header">
+            <div class="spot-name">Lenno Shops</div>
+            <span class="chip chip-sky">On Day 2</span>
+          </div>
+          <div class="spot-body">Multiple small shops in Lenno center. Roughly 08:00–12:30, 16:00–19:30. Good option on Day 1 after Greenway walk.</div>
+          <a class="map-link" href="https://maps.google.com/?q=grocery+store+Lenno+Italy" target="_blank">📍 Lenno shops</a>
+        </div>
+        <div class="spot-card" style="margin-bottom:8px;">
+          <div class="spot-header">
+            <div class="spot-name">Menaggio Supermarkets</div>
+            <span class="chip chip-green">Best range</span>
+          </div>
+          <div class="spot-body">Larger selection. Hours ~08:00–20:00 (some to 21:00). Best for big restocking.</div>
+          <a class="map-link" href="https://maps.google.com/?q=supermercato+Menaggio" target="_blank">📍 Menaggio supermarkets</a>
+        </div>
+        <div class="spot-card">
+          <div class="spot-header">
+            <div class="spot-name">Lidl — Como (Via Innocenzo XI 70)</div>
+            <span class="chip chip-violet">Day 1 only</span>
+          </div>
+          <div class="spot-body">Best prices and selection. Open ~08:00–21:00. Only viable on Day 1 as you pass through Como.</div>
+          <a class="map-link" href="https://maps.google.com/?q=Lidl,+Via+Innocenzo+XI+70,+Como" target="_blank">📍 Lidl Como</a>
+        </div>
+      </div>
+
+      <!-- Transport cheat sheet -->
+      <div class="section-label">🚌 Transport Cheat Sheet</div>
+
+      <div class="grid-2 mb-12">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon bg-orange">🚌</div>
+            <div><div class="card-title">Bus C10</div></div>
+          </div>
+          <div class="card-body">
+            <table>
+              <tr><td><strong>Route</strong></td><td>Como – Cernobbio – Laglio – Argegno – Colonno – Lenno – Menaggio – Colico</td></tr>
+              <tr><td><strong>Frequency</strong></td><td>~every 1–2 hours (fewer on Sundays)</td></tr>
+              <tr><td><strong>First bus</strong></td><td>~05:20 from Como</td></tr>
+              <tr><td><strong>Last bus</strong></td><td>~23:15 from Como (arr. Colonno ~23:32)</td></tr>
+              <tr><td><strong>Cost</strong></td><td>~€2–4 depending on distance</td></tr>
+              <tr><td><strong>Payment</strong></td><td>Cash on board or tabacchi</td></tr>
+            </table>
+            <div class="alert alert-red mt-8">
+              <div class="alert-icon">🚨</div>
+              <div><strong>Always validate</strong> in yellow machine on boarding. Fine ~€50+</div>
+            </div>
+            <a class="map-link" href="https://www.asfautolinee.it" target="_blank">🔗 asfautolinee.it</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon bg-sky">⛴️</div>
+            <div><div class="card-title">Ferries — Navigazione Laghi</div></div>
+          </div>
+          <div class="card-body">
+            <table>
+              <tr><td><strong>Operator</strong></td><td>Navigazione Laghi</td></tr>
+              <tr><td><strong>Season</strong></td><td>Summer schedule from April 1 ✅</td></tr>
+              <tr><td><strong>Types</strong></td><td>Battello (slow, scenic) / Aliscafo (hydrofoil, fast)</td></tr>
+              <tr><td><strong>Single ticket</strong></td><td>~€4–8</td></tr>
+              <tr><td><strong>Circular ticket</strong></td><td>~€15–20 unlimited stops (use on Day 3!)</td></tr>
+              <tr><td><strong>Day pass</strong></td><td>~€25–30</td></tr>
+              <tr><td><strong>Last ferries</strong></td><td>~20:00–23:00 depending on route</td></tr>
+            </table>
+            <a class="map-link" href="https://www.navigazionelaghi.it" target="_blank">🔗 navigazionelaghi.it</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Budget -->
+      <div class="section-label">💶 Budget Estimate (excluding accommodation)</div>
+      <div class="card mb-12">
+        <div class="grid-3">
+          <div class="stat-card">
+            <div class="stat-num text-sky">€40–55</div>
+            <div class="stat-label">Transport (buses + ferries)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num text-green">€35–50</div>
+            <div class="stat-label">Attractions (Villas etc.)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num text-orange">€90–180</div>
+            <div class="stat-label">Meals (3 days)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num text-violet">€30–50</div>
+            <div class="stat-label">Groceries</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num text-rose">€20–40</div>
+            <div class="stat-label">Misc (gelato, coffee, etc.)</div>
+          </div>
+          <div class="stat-card" style="background:var(--indigo-light); border-color:#c7d2fe;">
+            <div class="stat-num text-indigo">€220–382</div>
+            <div class="stat-label" style="font-weight:700; color:var(--indigo);">Total ballpark</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Emergency -->
+      <div class="section-label">🚨 Emergency Numbers</div>
+      <div class="card mb-12">
+        <div class="emergency-grid">
+          <div class="em-card">
+            <div class="em-num">112</div>
+            <div class="em-label">EU Emergency</div>
+          </div>
+          <div class="em-card">
+            <div class="em-num">118</div>
+            <div class="em-label">Medical</div>
+          </div>
+          <div class="em-card">
+            <div class="em-num">113</div>
+            <div class="em-label">Police</div>
+          </div>
+          <div class="em-card">
+            <div class="em-num">115</div>
+            <div class="em-label">Fire</div>
+          </div>
+        </div>
+        <div class="info-row mt-8">
+          <span class="info-pill">🏥 Como Hospital: +39 031 585 1</span>
+        </div>
+      </div>
+
+      <!-- Pro tips -->
+      <div class="section-label">💡 Pro Tips</div>
+      <div class="grid-2 mb-12">
+        <div class="fact-card bg-amber" style="border:1px solid #fde68a;">
+          <div class="fact-emoji">💧</div>
+          <div class="fact-content">
+            <div class="fact-title text-amber">Tap water is drinkable</div>
+            <div class="fact-body">Save money — refill your bottle from any tap. No need to keep buying bottled water.</div>
+          </div>
+        </div>
+        <div class="fact-card bg-sky" style="border:1px solid #bae6fd;">
+          <div class="fact-emoji">⛴️</div>
+          <div class="fact-content">
+            <div class="fact-title text-sky">Ferry > Bus for scenery</div>
+            <div class="fact-body">Whenever timing allows, choose the ferry. The lake views make every route worth it.</div>
+          </div>
+        </div>
+        <div class="fact-card bg-green" style="border:1px solid #a7f3d0;">
+          <div class="fact-emoji">🍦</div>
+          <div class="fact-content">
+            <div class="fact-title text-green">Best gelato window</div>
+            <div class="fact-body">3–4 PM is the sweet spot. You're in siesta hours anyway — gelato is the perfect afternoon activity.</div>
+          </div>
+        </div>
+        <div class="fact-card bg-rose" style="border:1px solid #fecdd3;">
+          <div class="fact-emoji">💶</div>
+          <div class="fact-content">
+            <div class="fact-title text-rose">Tipping</div>
+            <div class="fact-body">Round up or leave 5–10% for good service. Not expected but very appreciated.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Italian phrases -->
+      <div class="section-label">🗣️ Italian Phrases</div>
+      <div class="card">
+        <div class="phrase-grid">
+          <div class="phrase-item">
+            <div class="phrase-italian">Buongiorno</div>
+            <div class="phrase-english">Good morning / day</div>
+          </div>
+          <div class="phrase-item">
+            <div class="phrase-italian">Buonasera</div>
+            <div class="phrase-english">Good evening</div>
+          </div>
+          <div class="phrase-item">
+            <div class="phrase-italian">Per favore</div>
+            <div class="phrase-english">Please</div>
+          </div>
+          <div class="phrase-item">
+            <div class="phrase-italian">Grazie</div>
+            <div class="phrase-english">Thank you</div>
+          </div>
+          <div class="phrase-item">
+            <div class="phrase-italian">Scusi</div>
+            <div class="phrase-english">Excuse me</div>
+          </div>
+          <div class="phrase-item">
+            <div class="phrase-italian">Quanto costa?</div>
+            <div class="phrase-english">How much?</div>
+          </div>
+          <div class="phrase-item">
+            <div class="phrase-italian">Il conto, per favore</div>
+            <div class="phrase-english">The bill, please</div>
+          </div>
+          <div class="phrase-item">
+            <div class="phrase-italian">Dov'è il bagno?</div>
+            <div class="phrase-english">Where's the bathroom?</div>
+          </div>
+          <div class="phrase-item">
+            <div class="phrase-italian">Parla inglese?</div>
+            <div class="phrase-english">Do you speak English?</div>
+          </div>
+          <div class="phrase-item">
+            <div class="phrase-italian">Un caffè, per favore</div>
+            <div class="phrase-english">A coffee, please</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    function switchTab(e, panelId) {
+      // Deactivate all
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+
+      // Activate clicked
+      e.currentTarget.classList.add('active');
+      document.getElementById('panel-' + panelId).classList.add('active');
+
+      // Scroll to top of page body smoothly
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
 </body>
 </html>
